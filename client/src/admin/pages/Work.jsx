@@ -34,7 +34,7 @@ function Categories({ cats, onSaved }) {
         onChange={setList}
         blank={() => ({ key: '', label: '' })}
         addLabel="Add category"
-        render={(c, set) => <Input value={c.label} onChange={(t) => set({ ...c, label: t })} placeholder="Category name, e.g. Video" maxLength={30} />}
+        render={(c, set) => <Input value={c.label} onChange={(t) => set({ ...c, label: t })} placeholder="Category name, e.g. Video" maxLength={60} />}
       />
       <div className="ad-bar">
         <button type="button" className="ad-btn" onClick={save} disabled={busy}>{busy ? 'Saving…' : 'Save categories'}</button>

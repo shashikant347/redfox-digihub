@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import useDragScroll from '../hooks/useDragScroll.js';
+import { assetUrl } from '../api/config.js';
 
 /** Home page service carousel. */
 export default function Services({ services }) {
@@ -18,7 +19,9 @@ export default function Services({ services }) {
       <div className={dragging ? 'scr dg' : 'scr'} id="scr" ref={scrollRef}>
         {services.map((s) => (
           <div className="sc" key={s.id}>
-            <i />
+            <div className="sc-visual" aria-hidden="true">
+              <img src={assetUrl(s.image)} alt="" loading="lazy" />
+            </div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <Link className="svc-more" to={`/services/${s.id}`}>Learn more <span aria-hidden="true">→</span></Link>

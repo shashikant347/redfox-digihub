@@ -80,13 +80,13 @@ export async function seedIfEmpty() {
           points: s.points,
           image: s.image,
           detail: s.detail,
-          order: i,
+          order: firstOrder + i,
         }))
       );
     }
     if ((await WorkItem.count()) === 0) {
       await WorkItem.insertMany(
-        seed.work.map((w, i) => ({ title: w.title, category: w.category, kind: w.kind, order: i }))
+        seed.work.map((w, i) => ({ title: w.title, category: w.category, kind: w.kind, image: w.image || "", order: i }))
       );
     }
     const keys = ['brand', 'faq', 'checklist', 'stats', 'why', 'process', 'workFilters', 'images', 'about', 'extra'];
@@ -97,6 +97,225 @@ export async function seedIfEmpty() {
     console.log('Seeded MySQL from data/content.json');
   }
 
+  // Add the expanded service catalogue to databases seeded before these services were added.
+  if (!(await Setting.has('_expanded_services_v1'))) {
+    const existing = new Set((await Service.list()).map((service) => service.slug));
+    const firstOrder = (await Service.lastOrder()) + 1;
+    const additions = seed.services
+      .filter((service) => !existing.has(service.id))
+      .map((service, i) => ({
+        slug: service.id,
+        title: service.title,
+        text: service.text,
+        points: service.points,
+        image: service.image,
+        detail: service.detail,
+        order: firstOrder + i,
+      }));
+    if (additions.length) await Service.insertMany(additions);
+    await Setting.set('_expanded_services_v1', true);
+    invalidateContent();
+    console.log('Added expanded service catalogue');
+  }
+  // Fill in detail content for expanded services added to existing databases.
+  if (!(await Setting.has('_service_pages_v1'))) {
+    const services = await Service.list();
+    for (const service of services) {
+      const seeded = seed.services.find((item) => item.id === service.slug);
+      if (!seeded || !seeded.detail?.headline) continue;
+      const detail = service.detail || {};
+      if (detail.headline && detail.benefits?.length && detail.deliverables?.length) continue;
+      await Service.update(service._id, {
+        title: service.title,
+        text: seeded.text,
+        points: seeded.points,
+        image: service.image || seeded.image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: seeded.detail,
+      });
+    }
+    await Setting.set('_service_pages_v1', true);
+    invalidateContent();
+    console.log('Added service page details');
+  }
+  // Replace seed illustrations with the downloaded service photography in existing databases.
+  if (!(await Setting.has('_service_photos_v1'))) {
+    const services = await Service.list();
+    for (const service of services) {
+      const seeded = seed.services.find((item) => item.id === service.slug);
+      if (!seeded?.image || (service.image && !service.image.startsWith('/images/service-'))) continue;
+      await Service.update(service._id, {
+        title: service.title,
+        text: service.text,
+        points: service.points,
+        image: seeded.image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: service.detail,
+      });
+    }
+    await Setting.set('_service_photos_v1', true);
+    invalidateContent();
+    console.log('Updated service photography');
+  }
+  // Add portfolio categories and sample concepts for the expanded service catalogue.
+  if (!(await Setting.has('_work_services_v1'))) {
+    const currentFilters = (await Setting.get('workFilters')) || [];
+    const allFilter = currentFilters.find((filter) => filter.key === 'all') || { key: 'all', label: 'All' };
+    const filterKeys = new Set(currentFilters.map((filter) => filter.key));
+    const filters = [allFilter, ...currentFilters.filter((filter) => filter.key !== 'all')];
+    for (const filter of seed.workFilters) {
+      if (filter.key !== 'all' && !filterKeys.has(filter.key)) filters.push(filter);
+    }
+    await Setting.set('workFilters', filters);
+
+    const currentWork = await WorkItem.list();
+    const workTitles = new Set(currentWork.map((item) => item.title));
+    let order = (await WorkItem.lastOrder()) + 1;
+    for (const item of seed.work) {
+      if (!workTitles.has(item.title)) {
+        await WorkItem.create({ ...item, order: order++ });
+      }
+    }
+    await Setting.set('_work_services_v1', true);
+    invalidateContent();
+    console.log('Added service categories and sample work items');
+  }
+  // Add relevant photos to existing Work cards and About team cards.
+  if (!(await Setting.has('_project_photo_sections_v1'))) {
+    const workByTitle = new Map(seed.work.map((item) => [item.title, item]));
+    for (const item of await WorkItem.list()) {
+      const seeded = workByTitle.get(item.title);
+      if (!seeded?.image || (item.image && !item.image.startsWith('/images/service-'))) continue;
+      await WorkItem.update(item._id, {
+        title: item.title,
+        category: item.category,
+        kind: item.kind,
+        image: seeded.image,
+      });
+    }
+
+    const about = (await Setting.get('about')) || {};
+    const team = about.team || [];
+    about.team = team.map((person) => {
+      const seeded = seed.about?.team?.find((item) => item.role === person.role);
+      if (!seeded?.image || (person.image && !person.image.startsWith('/images/team-'))) return person;
+      return { ...person, image: seeded.image };
+    });
+    await Setting.set('about', about);
+    await Setting.set('_project_photo_sections_v1', true);
+    invalidateContent();
+    console.log('Added photography to work and about sections');
+  }
+  // Replace two small page illustrations with relevant photography in existing databases.
+  if (!(await Setting.has('_project_brand_photos_v1'))) {
+    const images = (await Setting.get('images')) || {};
+    for (const key of ['aboutHero', 'contact']) {
+      const seeded = seed.images?.[key];
+      const current = images[key] || {};
+      if (seeded?.src && (!current.src || current.src === `/images/${key === 'aboutHero' ? 'about-hero' : 'contact'}.svg`)) {
+        images[key] = seeded;
+      }
+    }
+    await Setting.set('images', images);
+    await Setting.set('_project_brand_photos_v1', true);
+    invalidateContent();
+    console.log('Added photography to About and Contact pages');
+  }
+  // Merge the retired Photography & Videography service into Photo, Video & Reel.
+  if (!(await Setting.has('_merge_photography_service_v1'))) {
+    const services = await Service.list();
+    const target = services.find((service) => service.slug === 'Photo, Video & Reel');
+    const retired = services.find((service) => service.slug === 'photography-videography');
+    const seeded = seed.services.find((service) => service.id === 'Photo, Video & Reel');
+    if (target && retired && seeded) {
+      const points = [...new Set([...(target.points || []), ...(retired.points || [])])];
+      const deliverables = [...new Set([...(target.detail?.deliverables || []), ...(retired.detail?.deliverables || [])])];
+      await Service.update(target._id, {
+        title: target.title,
+        text: seeded.text,
+        points,
+        image: target.image || seeded.image,
+        seoTitle: target.seoTitle,
+        seoDescription: target.seoDescription,
+        detail: { ...seeded.detail, ...target.detail, deliverables },
+      });
+      await Service.remove(retired._id);
+    }
+    for (const item of await WorkItem.list()) {
+      if (item.category === 'photography-videography') {
+        await WorkItem.update(item._id, { ...item, category: 'photo', kind: 'Photo, Video & Reel' });
+      }
+    }
+    const filters = (await Setting.get('workFilters')) || [];
+    await Setting.set('workFilters', filters.filter((filter) => filter.key !== 'photography-videography'));
+    await Setting.set('_merge_photography_service_v1', true);
+    invalidateContent();
+    console.log('Merged Photography & Videography into Photo, Video & Reel');
+  }
+  // Restore the original Contact illustration for databases that received the temporary photo.
+  if (!(await Setting.has('_contact_illustration_v1'))) {
+    const images = (await Setting.get('images')) || {};
+    if (images.contact?.src === '/images/photo-business-planning.jpg') {
+      images.contact = seed.images.contact;
+      await Setting.set('images', images);
+    }
+    await Setting.set('_contact_illustration_v1', true);
+    invalidateContent();
+  }
+  // Clean up legacy Photography service rows regardless of their historical slug.
+  if (!(await Setting.has('_remove_legacy_photography_v2'))) {
+    const services = await Service.list();
+    const target = services.find((service) => service.title.toLowerCase() === 'photo, video & reel');
+    const retired = services.filter((service) => /photograph/i.test(service.title) && service._id !== target?._id);
+    const seeded = seed.services.find((service) => service.title === 'Photo, Video & Reel');
+    if (target && seeded) {
+      const points = [...new Set([...(target.points || []), ...retired.flatMap((service) => service.points || [])])];
+      const deliverables = [...new Set([...(target.detail?.deliverables || []), ...retired.flatMap((service) => service.detail?.deliverables || [])])];
+      await Service.update(target._id, {
+        title: target.title,
+        text: seeded.text,
+        points,
+        image: target.image || seeded.image,
+        seoTitle: target.seoTitle,
+        seoDescription: target.seoDescription,
+        detail: { ...seeded.detail, ...target.detail, deliverables },
+      });
+    }
+    for (const service of retired) await Service.remove(service._id);
+    for (const item of await WorkItem.list()) {
+      if (/photograph/i.test(item.category) || /photography & videography/i.test(item.kind)) {
+        await WorkItem.update(item._id, { ...item, category: 'photo', kind: 'Photo, Video & Reel' });
+      }
+    }
+    const filters = (await Setting.get('workFilters')) || [];
+    await Setting.set('workFilters', filters.filter((filter) => !/photograph/i.test(filter.key) && !/photograph/i.test(filter.label)));
+    await Setting.set('_remove_legacy_photography_v2', true);
+    invalidateContent();
+    console.log('Removed legacy Photography services');
+  }
+  // Give every service card its own stock photo while preserving uploaded admin images.
+  if (!(await Setting.has('_unique_service_photos_v1'))) {
+    const services = await Service.list();
+    for (const service of services) {
+      const seeded = seed.services.find((item) => item.id === service.slug);
+      if (!seeded?.image) continue;
+      if (service.image && !service.image.startsWith('/images/photo-') && !service.image.startsWith('/images/service-')) continue;
+      await Service.update(service._id, {
+        title: service.title,
+        text: seeded.text,
+        points: service.points,
+        image: seeded.image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: service.detail,
+      });
+    }
+    await Setting.set('_unique_service_photos_v1', true);
+    invalidateContent();
+    console.log('Assigned distinct photos to service cards');
+  }
   // One-time migration: refresh the industries list for databases seeded before these categories were added.
   if (!(await Setting.has('_industries_v1'))) {
     const extra = (await Setting.get('extra')) || {};

@@ -196,13 +196,13 @@ router.get('/work', wrap(async (_req, res) => {
 router.put('/work/categories', wrap(async (req, res) => {
   const old = await getFilters();
   const existing = new Set(old.map((o) => o.key));
-  const input = Array.isArray(req.body?.items) ? req.body.items.slice(0, 12) : [];
+  const input = Array.isArray(req.body?.items) ? req.body.items.slice(0, 40) : [];
   const used = new Set();
   const out = [];
   for (const it of input) {
-    const label = str(it?.label, 30);
+    const label = str(it?.label, 60);
     if (!label) continue;
-    let key = str(it?.key, 30);
+    let key = str(it?.key, 40);
     if (!existing.has(key) || used.has(key)) {
       const base = slugify(label, 'category').slice(0, 20);
       key = base;

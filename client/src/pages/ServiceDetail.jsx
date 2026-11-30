@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import InfoCards from '../components/InfoCards.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
@@ -10,6 +10,7 @@ import { assetUrl } from '../api/config.js';
 export default function ServiceDetail({ content }) {
   const { id } = useParams();
   const { services, brand } = content;
+  if (id === 'photography' || id === 'photography-videography') return <Navigate to="/services/Photo%2C%20Video%20%26%20Reel" replace />;
   const idx = services.findIndex((s) => s.id === id);
   const s = services[idx];
   useSeo(content, 'services', s);
@@ -34,8 +35,12 @@ export default function ServiceDetail({ content }) {
             <Link className="btn ghost" to="/process">How we work</Link>
           </div>
         </div>
-        <figure className="pg-fig ab-hero-fig rvx">
-          <img src={assetUrl(s.image)} alt={`${s.title} illustration`} />
+        <figure className="pg-fig ab-hero-fig sd-hero-art rvx">
+          <img src={assetUrl(s.image)} alt="" loading="eager" />
+          <figcaption className="sd-art-caption">
+            <span>REDFOX / {s.title}</span>
+            <strong>{d.deliverables?.[0] || s.points?.[0] || s.title}</strong>
+          </figcaption>
         </figure>
       </section>
 
@@ -51,7 +56,7 @@ export default function ServiceDetail({ content }) {
         <section className="xc xc-sec sd-deliver">
           <span className="tag">What you get</span>
           <h2>Everything included in {s.title}</h2>
-          <p className="lead">Share your needs and we shape the list around them. These are the things we commonly deliver.</p>
+          <p className="lead">Share your needs and we shape the list around them. These are the things we commonly deliver. Everything here needs to be corrected.</p>
           <ul className="chk sd-list">
             {d.deliverables.map((it) => (<li key={it}>{it}</li>))}
           </ul>

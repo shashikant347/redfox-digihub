@@ -70,3 +70,12 @@
   .pg-split{padding-bottom:30px}
 }
 @media(max-width:560px){.blog-grid{grid-template-columns:1fr}}
+
+.sd-hero-art{position:relative;isolation:isolate;border:0;box-shadow:0 28px 70px rgba(32,34,31,.18)}
+.sd-hero-art::after{content:"";position:absolute;inset:35% 0 0;z-index:0;background:linear-gradient(transparent,rgba(18,22,19,.78));pointer-events:none}
+.sd-hero-art img{transition:transform .6s ease}
+.sd-hero-art:hover img{transform:scale(1.035)}
+.sd-art-caption{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;display:grid;gap:5px;color:#fff}
+.sd-art-caption span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd0c3}
+.sd-art-caption strong{font:700 20px/1.2 "Plus Jakarta Sans",sans-serif}
+@media(max-width:640px){.sd-art-caption{left:16px;right:16px;bottom:16px}.sd-art-caption strong{font-size:17px}}

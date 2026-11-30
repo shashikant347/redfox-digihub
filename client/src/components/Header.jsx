@@ -16,6 +16,7 @@ export default function Header({ brand, services, scrolled, onOpenMenu, menuOpen
             {services.map((s) => (
               <Link key={s.id} to={`/services/${s.id}`}>{s.title}</Link>
             ))}
+            <Link className="menu-all" to="/services">View all services</Link>
           </div>
         </div>
         <NavLink to="/work" className={act}>Work</NavLink>

@@ -23,9 +23,10 @@ export default function Footer({ brand, services }) {
           </div>
           <div>
             <h4>Services</h4>
-            {services.map((s) => (
+            {services.slice(0, 7).map((s) => (
               <Link key={s.id} to={`/services/${s.id}`}>{s.title}</Link>
             ))}
+            {services.length > 7 && <Link className="footer-more" to="/services">View more</Link>}
           </div>
           <div>
             <h4>Contact</h4>

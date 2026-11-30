@@ -60,7 +60,7 @@
         "Fonts and brand guidelines",
         "Business cards, stationery and social kit"
       ],
-      "image": "/images/service-brand-design.svg",
+      "image": "/images/photo-brand-workspace.jpg",
       "detail": {
         "headline": "A brand people recognise and remember",
         "intro": "Your brand is more than a logo. It is the colours, fonts, tone and feeling people connect with your business. We build a clear identity so you look the same everywhere, from your shop board to your Instagram page.",
@@ -141,7 +141,7 @@
         "Forms, booking and payments",
         "Speed, security and SEO basics"
       ],
-      "image": "/images/service-web-development.svg",
+      "image": "/images/photo-web-development.jpg",
       "detail": {
         "headline": "Websites that load fast and work everywhere",
         "intro": "We build clean, secure websites and web apps that run smoothly on every phone, tablet and computer. From a simple business site to booking and payment features, we build what your business actually needs.",
@@ -222,7 +222,7 @@
         "Clear calls to action",
         "Concepts you review before we build"
       ],
-      "image": "/images/service-web-design.svg",
+      "image": "/images/photo-creative-concept.jpg",
       "detail": {
         "headline": "Designs that turn visitors into customers",
         "intro": "A good website does more than look nice. We design layouts that guide visitors to call, book or buy. Every page is planned around your customers and shown to you as a concept before development begins.",
@@ -303,7 +303,7 @@
         "SEO and Google visibility",
         "Paid ads with regular reports"
       ],
-      "image": "/images/service-digital-marketing.svg",
+      "image": "/images/photo-digital-marketing.jpg",
       "detail": {
         "headline": "Reach the right customers and keep them coming",
         "intro": "We help people find you and choose you. From social media planning and SEO to paid ads, we run focused campaigns, share clear reports and keep improving what works.",
@@ -378,16 +378,18 @@
     {
       "id": "Photo, Video & Reel",
       "title": "Photo, Video & Reel",
-      "text": "Product and brand photos that show your work at its best.",
+      "text": "Professional photos, videos and reels that show your products, people and brand at their best.",
       "points": [
-        "Product and catalogue shoots",
+        "Product and catalogue photography",
         "Brand and team portraits",
-        "Edited, web-ready photos"
+        "Photo and video planning",
+        "On-location or studio shoot",
+        "Edited assets for web and social"
       ],
-      "image": "/images/service-Photo, Video & Reel.svg",
+      "image": "/images/photo-camera-studio.jpg",
       "detail": {
-        "headline": "Photos that make your work look its best",
-        "intro": "Strong photos make people stop scrolling and start trusting you. We shoot products, spaces and people with good light and clean styling, then edit everything so it is ready for your website, social media and print.",
+        "headline": "Photos and videos that bring your brand to life",
+        "intro": "Plan and create professional product, team and brand photography, videos and reels. We handle the shoot and editing, then prepare each asset for your website, social media and print.",
         "benefits": [
           {
             "title": "Look professional",
@@ -407,12 +409,14 @@
           }
         ],
         "deliverables": [
-          "Product and catalogue Photo, Video & Reel",
+          "Product and catalogue photography",
           "Brand and team portraits",
           "Shop and workspace shots",
+          "Photo and video shoot planning with a shot list",
+          "Professional photo and video capture",
+          "Video concepts and short-form reels",
           "Colour correction and editing",
-          "Web-ready image sizes",
-          "Images for social media and print"
+          "Web-ready files for social media and print"
         ],
         "steps": [
           {
@@ -438,7 +442,10 @@
           "Food & menus",
           "Shops & showrooms",
           "Team portraits",
-          "Online stores"
+          "Online stores",
+          "Product and retail brands",
+          "Restaurants and hospitality",
+          "Businesses refreshing their website"
         ],
         "faqs": [
           {
@@ -465,7 +472,7 @@
         "Social media posts",
         "Packaging and labels"
       ],
-      "image": "/images/service-graphic-design.svg",
+      "image": "/images/photo-print-design.jpg",
       "detail": {
         "headline": "Designs that look sharp on every surface",
         "intro": "From posters and flyers to social posts, brochures and packaging, we create designs that share one consistent style. Your marketing looks like it all comes from the same confident business.",
@@ -533,6 +540,1158 @@
           {
             "q": "Can you match my existing brand?",
             "a": "Yes. Share your logo and colours and we keep everything consistent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "brand-naming-logo",
+      "title": "Brand Naming & Logo Designing",
+      "text": "Build a clear starting point for your brand with a memorable name, a distinctive logo and a visual direction that works across your business.",
+      "points": [
+        "Brand name directions",
+        "Primary and alternate logo design",
+        "A clear visual identity"
+      ],
+      "image": "/images/photo-brand-naming.jpg",
+      "detail": {
+        "headline": "Find a name and identity people remember",
+        "intro": "Build a clear starting point for your brand with a memorable name, a distinctive logo and a visual direction that works across your business.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Name shortlist and rationale",
+          "Primary and alternate logo files",
+          "Colour and typography direction",
+          "Usage-ready brand assets"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "New businesses",
+          "Rebrands and name changes",
+          "Founders preparing to launch"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Brand Naming & Logo Designing?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "trademark-company-registration",
+      "title": "Trademark & Company Registration",
+      "text": "Get organised with practical support for company registration and trademark preparation, with clear next steps for the relevant professional or authority.",
+      "points": [
+        "Registration checklist",
+        "Trademark preparation support",
+        "Clear document and next-step guidance"
+      ],
+      "image": "/images/photo-trademark-documents.jpg",
+      "detail": {
+        "headline": "Give your business a clear path to registration",
+        "intro": "Get organised with practical support for company registration and trademark preparation, with clear next steps for the relevant professional or authority.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Initial requirements checklist",
+          "Document preparation guidance",
+          "Trademark search and filing coordination",
+          "A clear handover of next steps"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "New founders",
+          "Businesses formalising operations",
+          "Brands preparing to protect a name"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Trademark & Company Registration?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-startup-brand-build",
+      "title": "Business Startup & Brand Build",
+      "text": "Bring the essentials together before launch: a clear business story, a recognisable brand and the digital tools customers need to find you.",
+      "points": [
+        "Business and audience direction",
+        "Brand identity essentials",
+        "A practical launch foundation"
+      ],
+      "image": "/images/photo-startup-team.jpg",
+      "detail": {
+        "headline": "Build your business and brand from the ground up",
+        "intro": "Bring the essentials together before launch: a clear business story, a recognisable brand and the digital tools customers need to find you.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Startup and brand brief",
+          "Logo and visual identity direction",
+          "Core marketing materials",
+          "Launch checklist"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "First-time founders",
+          "New local businesses",
+          "Startups preparing to launch"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Business Startup & Brand Build?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "concept-creative",
+      "title": "Concept & Creative",
+      "text": "Explore the right look, message and campaign idea for your business before moving into final design and production.",
+      "points": [
+        "Creative concept development",
+        "Visual direction and references",
+        "A focused route into production"
+      ],
+      "image": "/images/photo-digital-brand.jpg",
+      "detail": {
+        "headline": "Turn your idea into a strong creative direction",
+        "intro": "Explore the right look, message and campaign idea for your business before moving into final design and production.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Creative brief",
+          "Moodboard and visual direction",
+          "Concept options",
+          "Production-ready design direction"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Brands planning a campaign",
+          "Businesses introducing a product",
+          "Teams refreshing their creative"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Concept & Creative?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "graphics-design-print",
+      "title": "Graphics Design & Print",
+      "text": "Create clear, consistent graphics for campaigns, everyday communication and print materials, all aligned with your brand.",
+      "points": [
+        "Campaign and social graphics",
+        "Print-ready artwork",
+        "Consistent brand styling"
+      ],
+      "image": "/images/photo-product-launch.jpg",
+      "detail": {
+        "headline": "Make your brand stand out in print and online",
+        "intro": "Create clear, consistent graphics for campaigns, everyday communication and print materials, all aligned with your brand.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Graphic design concepts",
+          "Print-ready files",
+          "Digital and social formats",
+          "Artwork revisions from feedback"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Retail and hospitality",
+          "Event and campaign teams",
+          "Businesses needing regular artwork"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Graphics Design & Print?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "company-profile-content-writing",
+      "title": "Company Profile & Content Writing",
+      "text": "Present your company, services and strengths in a polished profile supported by clear, audience-focused writing.",
+      "points": [
+        "Company profile structure",
+        "Brand-aligned content writing",
+        "Useful formats for sales and sharing"
+      ],
+      "image": "/images/photo-profile-writing.jpg",
+      "detail": {
+        "headline": "Tell your business story with clarity",
+        "intro": "Present your company, services and strengths in a polished profile supported by clear, audience-focused writing.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Content outline",
+          "Company profile copy",
+          "Designed profile document",
+          "Web and presentation-ready versions"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Growing businesses",
+          "Sales and partnership teams",
+          "Companies updating their profile"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Company Profile & Content Writing?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-development-brand-launch",
+      "title": "Product Development & Brand Launch",
+      "text": "Shape the product story, identity and launch materials so customers understand what it is and why it matters.",
+      "points": [
+        "Product and audience positioning",
+        "Packaging and launch direction",
+        "A joined-up launch plan"
+      ],
+      "image": "/images/photo-product-studio.jpg",
+      "detail": {
+        "headline": "Take your product from idea to launch",
+        "intro": "Shape the product story, identity and launch materials so customers understand what it is and why it matters.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Product story and positioning",
+          "Packaging or label concepts",
+          "Launch campaign assets",
+          "Launch timeline and checklist"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "New product teams",
+          "Consumer and retail brands",
+          "Businesses bringing a new range to market"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Product Development & Brand Launch?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-online-google-business-setup",
+      "title": "Digital, Online & Google Business Setup",
+      "text": "Set up the core pieces of your online presence, including your Google Business profile and consistent business information.",
+      "points": [
+        "Google Business profile setup",
+        "Consistent business details",
+        "A stronger local search presence"
+      ],
+      "image": "/images/photo-google-business.jpg",
+      "detail": {
+        "headline": "Make your business easy to find online",
+        "intro": "Set up the core pieces of your online presence, including your Google Business profile and consistent business information.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Profile setup or cleanup",
+          "Business information and category review",
+          "Photo and service recommendations",
+          "Access and handover checklist"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Local shops and services",
+          "New business locations",
+          "Businesses improving local visibility"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Digital, Online & Google Business Setup?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-website-software",
+      "title": "Business Website & Software",
+      "text": "Create a professional website and practical software features that help customers take action and make daily work easier.",
+      "points": [
+        "Website planning and design",
+        "Custom business features",
+        "Responsive development and launch"
+      ],
+      "image": "/images/photo-business-software.jpg",
+      "detail": {
+        "headline": "Build the website and tools your business needs",
+        "intro": "Create a professional website and practical software features that help customers take action and make daily work easier.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Page and feature plan",
+          "Responsive website or software build",
+          "Content and data setup",
+          "Testing, launch and handover"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Small and growing businesses",
+          "Teams replacing manual workflows",
+          "Businesses needing a new website"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Business Website & Software?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ecommerce-app",
+      "title": "E-commerce & App",
+      "text": "Plan and build an online store or app experience that helps customers discover products, make decisions and complete a purchase.",
+      "points": [
+        "Store and app experience planning",
+        "Product and checkout setup",
+        "Mobile-friendly customer journeys"
+      ],
+      "image": "/images/photo-ecommerce-app.jpg",
+      "detail": {
+        "headline": "Make it simple for customers to shop with you",
+        "intro": "Plan and build an online store or app experience that helps customers discover products, make decisions and complete a purchase.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Store or app structure",
+          "Product and category setup",
+          "Checkout and payment integration",
+          "Launch testing and handover"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Retail and product brands",
+          "Businesses moving sales online",
+          "Teams expanding to mobile"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in E-commerce & App?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "digital-branding-online-marketing",
+      "title": "Digital Branding & Online Marketing",
+      "text": "Connect your visual identity, content and online campaigns so your business feels consistent wherever customers find you.",
+      "points": [
+        "Digital brand direction",
+        "Channel-specific content",
+        "Campaign planning and reporting"
+      ],
+      "image": "/images/photo-business-planning.jpg",
+      "detail": {
+        "headline": "Grow a recognisable brand across digital channels",
+        "intro": "Connect your visual identity, content and online campaigns so your business feels consistent wherever customers find you.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Digital brand guidelines",
+          "Content and campaign plan",
+          "Social and ad creative",
+          "Performance review and next steps"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Brands building awareness",
+          "Businesses seeking more enquiries",
+          "Teams improving online consistency"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Digital Branding & Online Marketing?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tvc-videos-reels",
+      "title": "TVC, Videos & Reels",
+      "text": "Plan and produce commercials, brand videos and short-form reels that share your message with clarity and energy.",
+      "points": [
+        "Video concept and script",
+        "Production and editing",
+        "Formats for TV and social platforms"
+      ],
+      "image": "/images/photo-video-production.jpg",
+      "detail": {
+        "headline": "Create video content people want to watch",
+        "intro": "Plan and produce commercials, brand videos and short-form reels that share your message with clarity and energy.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Concept and script outline",
+          "Video production",
+          "Edited master and short cuts",
+          "Platform-ready exports"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Brands promoting a campaign",
+          "Businesses launching an offer",
+          "Teams building a video presence"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in TVC, Videos & Reels?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-development-lead-tracking",
+      "title": "Business Development & Lead Tracking",
+      "text": "Create a simple approach to business development and lead tracking so your team can follow up consistently and see what is moving forward.",
+      "points": [
+        "Lead capture and organisation",
+        "Follow-up process",
+        "Clear pipeline visibility"
+      ],
+      "image": "/images/photo-business-leads.jpg",
+      "detail": {
+        "headline": "Turn more enquiries into clear next steps",
+        "intro": "Create a simple approach to business development and lead tracking so your team can follow up consistently and see what is moving forward.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Lead journey review",
+          "Tracking workflow and stages",
+          "Follow-up templates",
+          "Simple reporting view"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Sales and service teams",
+          "Businesses receiving regular enquiries",
+          "Teams improving follow-up"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in Business Development & Lead Tracking?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crm-sales-streamlining",
+      "title": "CRM & Streamlines Sales",
+      "text": "Set up a practical CRM workflow that helps your team organise customer details, follow up and keep sales activity moving.",
+      "points": [
+        "CRM setup and structure",
+        "Clear sales stages",
+        "Team workflow and handover"
+      ],
+      "image": "/images/photo-crm-sales.jpg",
+      "detail": {
+        "headline": "Bring customer relationships and sales into one clear process",
+        "intro": "Set up a practical CRM workflow that helps your team organise customer details, follow up and keep sales activity moving.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "CRM requirements and setup",
+          "Contact and pipeline structure",
+          "Automation and follow-up guidance",
+          "Team onboarding and handover"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Growing sales teams",
+          "Businesses moving from spreadsheets",
+          "Teams needing better customer visibility"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in CRM & Streamlines Sales?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ecommerce-marketplace-management",
+      "title": "E-commerce & Marketplace Management",
+      "text": "Improve product listings, store operations and marketplace activity so customers get a consistent experience across your sales channels.",
+      "points": [
+        "Product listing management",
+        "Marketplace coordination",
+        "Store and catalogue improvements"
+      ],
+      "image": "/images/photo-ecommerce.jpg",
+      "detail": {
+        "headline": "Keep your online store and marketplaces working together",
+        "intro": "Improve product listings, store operations and marketplace activity so customers get a consistent experience across your sales channels.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Marketplace and catalogue review",
+          "Product listing updates",
+          "Storefront content and promotions",
+          "Operations checklist and reporting"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Retail and product businesses",
+          "Brands selling on multiple channels",
+          "Teams scaling online sales"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in E-commerce & Marketplace Management?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "apis-ai-solutions",
+      "title": "APIs & AI Solutions",
+      "text": "Use practical API integrations and AI-supported workflows to connect systems, reduce manual steps and help your team work more efficiently.",
+      "points": [
+        "API and workflow planning",
+        "System integrations",
+        "Practical AI features"
+      ],
+      "image": "/images/photo-ai-solutions.jpg",
+      "detail": {
+        "headline": "Connect your tools and make repetitive work smarter",
+        "intro": "Use practical API integrations and AI-supported workflows to connect systems, reduce manual steps and help your team work more efficiently.",
+        "benefits": [
+          {
+            "title": "Clear direction",
+            "text": "Agree on the goals, audience and scope before work begins."
+          },
+          {
+            "title": "Made for your business",
+            "text": "Shape the work around your customers, team and budget."
+          },
+          {
+            "title": "Ready to use",
+            "text": "Receive practical outputs and a clear handover for the next step."
+          }
+        ],
+        "deliverables": [
+          "Technical requirements and integration plan",
+          "API or AI workflow implementation",
+          "Testing and documentation",
+          "Team handover and support"
+        ],
+        "steps": [
+          {
+            "title": "Discover",
+            "text": "We learn about your goals, audience and current setup."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on scope, timeline and the right direction."
+          },
+          {
+            "title": "Create",
+            "text": "We build the work and share it for your feedback."
+          },
+          {
+            "title": "Launch",
+            "text": "We prepare the final files or setup and explain what comes next."
+          }
+        ],
+        "forWho": [
+          "Businesses connecting software tools",
+          "Teams reducing repetitive tasks",
+          "Products adding smart features"
+        ],
+        "faqs": [
+          {
+            "q": "What is included in APIs & AI Solutions?",
+            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
+          },
+          {
+            "q": "Can this be combined with other services?",
+            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
+          },
+          {
+            "q": "How do we get started?",
+            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
           }
         ]
       }
@@ -630,6 +1789,70 @@
     {
       "key": "photo",
       "label": "Photo"
+    },
+    {
+      "key": "brand-naming-logo",
+      "label": "Naming & Logo"
+    },
+    {
+      "key": "trademark-company-registration",
+      "label": "Trademark & Registration"
+    },
+    {
+      "key": "business-startup-brand-build",
+      "label": "Startup & Brand Build"
+    },
+    {
+      "key": "concept-creative",
+      "label": "Concept & Creative"
+    },
+    {
+      "key": "graphics-design-print",
+      "label": "Graphics & Print"
+    },
+    {
+      "key": "company-profile-content-writing",
+      "label": "Company Profile & Writing"
+    },
+    {
+      "key": "product-development-brand-launch",
+      "label": "Product Development & Launch"
+    },
+    {
+      "key": "digital-online-google-business-setup",
+      "label": "Online & Google Setup"
+    },
+    {
+      "key": "business-website-software",
+      "label": "Website & Software"
+    },
+    {
+      "key": "ecommerce-app",
+      "label": "E-commerce & App"
+    },
+    {
+      "key": "digital-branding-online-marketing",
+      "label": "Digital Branding & Marketing"
+    },
+    {
+      "key": "tvc-videos-reels",
+      "label": "TVC, Videos & Reels"
+    },
+    {
+      "key": "business-development-lead-tracking",
+      "label": "Business Development"
+    },
+    {
+      "key": "crm-sales-streamlining",
+      "label": "CRM & Sales"
+    },
+    {
+      "key": "ecommerce-marketplace-management",
+      "label": "Marketplace Management"
+    },
+    {
+      "key": "apis-ai-solutions",
+      "label": "APIs & AI Solutions"
     }
   ],
   "work": [
@@ -637,37 +1860,162 @@
       "id": "t1",
       "category": "brand",
       "kind": "Brand Design",
-      "title": "Logo & identity"
+      "title": "Logo & identity",
+      "image": "/images/photo-brand-workspace.jpg"
     },
     {
       "id": "t2",
       "category": "web",
       "kind": "Web Development",
-      "title": "Business website"
+      "title": "Business website",
+      "image": "/images/photo-web-development.jpg"
     },
     {
       "id": "t3",
       "category": "mkt",
       "kind": "Digital Marketing",
-      "title": "Social campaign"
+      "title": "Social campaign",
+      "image": "/images/photo-digital-marketing.jpg"
     },
     {
       "id": "t4",
       "category": "photo",
       "kind": "Photo, Video & Reel",
-      "title": "Product shoot"
+      "title": "Product shoot",
+      "image": "/images/photo-camera-studio.jpg"
     },
     {
       "id": "t5",
       "category": "web",
       "kind": "Web Design",
-      "title": "Landing page"
+      "title": "Landing page",
+      "image": "/images/photo-web-development.jpg"
     },
     {
       "id": "t6",
       "category": "brand",
       "kind": "Graphic Design",
-      "title": "Posters & packaging"
+      "title": "Posters & packaging",
+      "image": "/images/photo-brand-workspace.jpg"
+    },
+    {
+      "id": "concept-brand-naming-logo",
+      "category": "brand-naming-logo",
+      "kind": "Brand Naming & Logo Designing",
+      "title": "Memorable brand identity",
+      "image": "/images/photo-brand-workspace.jpg"
+    },
+    {
+      "id": "concept-trademark-company-registration",
+      "category": "trademark-company-registration",
+      "kind": "Trademark & Company Registration",
+      "title": "A business ready to grow",
+      "image": "/images/photo-business-planning.jpg"
+    },
+    {
+      "id": "concept-business-startup-brand-build",
+      "category": "business-startup-brand-build",
+      "kind": "Business Startup & Brand Build",
+      "title": "A clear start for business",
+      "image": "/images/photo-business-planning.jpg"
+    },
+    {
+      "id": "concept-concept-creative",
+      "category": "concept-creative",
+      "kind": "Concept & Creative",
+      "title": "Ideas brought to life",
+      "image": "/images/photo-brand-workspace.jpg"
+    },
+    {
+      "id": "concept-graphics-design-print",
+      "category": "graphics-design-print",
+      "kind": "Graphics Design & Print",
+      "title": "Print with a clear identity",
+      "image": "/images/photo-brand-workspace.jpg"
+    },
+    {
+      "id": "concept-company-profile-content-writing",
+      "category": "company-profile-content-writing",
+      "kind": "Company Profile & Content Writing",
+      "title": "A profile that tells your story",
+      "image": "/images/photo-brand-workspace.jpg"
+    },
+    {
+      "id": "concept-product-development-brand-launch",
+      "category": "product-development-brand-launch",
+      "kind": "Product Development & Brand Launch",
+      "title": "From product idea to launch",
+      "image": "/images/photo-ecommerce.jpg"
+    },
+    {
+      "id": "concept-digital-online-google-business-setup",
+      "category": "digital-online-google-business-setup",
+      "kind": "Digital, Online & Google Business Setup",
+      "title": "Found where customers search",
+      "image": "/images/photo-digital-marketing.jpg"
+    },
+    {
+      "id": "concept-business-website-software",
+      "category": "business-website-software",
+      "kind": "Business Website & Software",
+      "title": "A digital home for business",
+      "image": "/images/photo-web-development.jpg"
+    },
+    {
+      "id": "concept-ecommerce-app",
+      "category": "ecommerce-app",
+      "kind": "E-commerce & App",
+      "title": "A smoother way to shop",
+      "image": "/images/photo-ecommerce.jpg"
+    },
+    {
+      "id": "concept-digital-branding-online-marketing",
+      "category": "digital-branding-online-marketing",
+      "kind": "Digital Branding & Online Marketing",
+      "title": "A brand built for online growth",
+      "image": "/images/photo-digital-marketing.jpg"
+    },
+    {
+      "id": "concept-photo-video-reel",
+      "category": "photo",
+      "kind": "Photo, Video & Reel",
+      "title": "Stories captured in focus",
+      "image": "/images/photo-product-studio.jpg"
+    },
+    {
+      "id": "concept-tvc-videos-reels",
+      "category": "tvc-videos-reels",
+      "kind": "TVC, Videos & Reels",
+      "title": "Stories made to move",
+      "image": "/images/photo-video-production.jpg"
+    },
+    {
+      "id": "concept-business-development-lead-tracking",
+      "category": "business-development-lead-tracking",
+      "kind": "Business Development & Lead Tracking",
+      "title": "A better path from lead to client",
+      "image": "/images/photo-business-planning.jpg"
+    },
+    {
+      "id": "concept-crm-sales-streamlining",
+      "category": "crm-sales-streamlining",
+      "kind": "CRM & Streamlines Sales",
+      "title": "Customer journeys made simpler",
+      "image": "/images/photo-business-planning.jpg"
+    },
+    {
+      "id": "concept-ecommerce-marketplace-management",
+      "category": "ecommerce-marketplace-management",
+      "kind": "E-commerce & Marketplace Management",
+      "title": "A stronger online storefront",
+      "image": "/images/photo-ecommerce.jpg"
+    },
+    {
+      "id": "concept-apis-ai-solutions",
+      "category": "apis-ai-solutions",
+      "kind": "APIs & Ai Solutions",
+      "title": "Connected systems, smarter work",
+      "image": "/images/photo-web-development.jpg"
     }
   ],
   "faq": [
@@ -722,8 +2070,8 @@
   ],
   "images": {
     "aboutHero": {
-      "src": "/images/about-hero.svg",
-      "alt": "The REDFOX online desk with a laptop, lamp and plant"
+      "src": "/images/photo-brand-workspace.jpg",
+      "alt": "A creative workspace with a laptop and brand identity materials"
     },
     "aboutStory": {
       "src": "/images/about-story.svg",
@@ -735,7 +2083,7 @@
     },
     "contact": {
       "src": "/images/contact.svg",
-      "alt": "An email, a chat bubble and a phone"
+      "alt": "REDFOX contact and project enquiry illustration"
     }
   },
   "about": {
@@ -751,27 +2099,27 @@
       {
         "role": "Strategy",
         "text": "We start with your goals, audience and budget, then share a clear plan, timeline and quote.",
-        "image": "/images/team-strategy.svg"
+        "image": "/images/photo-business-planning.jpg"
       },
       {
         "role": "Design",
         "text": "Logos, layouts and graphics that look like one brand wherever people see you.",
-        "image": "/images/team-design.svg"
+        "image": "/images/photo-brand-workspace.jpg"
       },
       {
         "role": "Development",
         "text": "Fast, secure websites that work on phones, tablets and desktops.",
-        "image": "/images/team-development.svg"
+        "image": "/images/photo-web-development.jpg"
       },
       {
         "role": "Photo, Video & Reel",
         "text": "Product and brand photos that show your work at its best.",
-        "image": "/images/team-Photo, Video & Reel.svg"
+        "image": "/images/photo-camera-studio.jpg"
       },
       {
         "role": "Marketing",
         "text": "Social media, SEO and ads that bring the right customers to you.",
-        "image": "/images/team-marketing.svg"
+        "image": "/images/photo-digital-marketing.jpg"
       }
     ]
   },

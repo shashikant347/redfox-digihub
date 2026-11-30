@@ -516,6 +516,9 @@ section h2{margin-bottom:16px}
 .sc i::after{display:none}
 .sc h3{font-size:21px;margin-bottom:8px}
 .sc p{font-size:15px;line-height:1.65}
+.sc-visual{height:140px;margin:-28px -28px 22px;overflow:hidden;border-radius:17px 17px 0 0;background:#eee9e1}
+.sc-visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.sc:hover .sc-visual img{transform:scale(1.06)}
 .dark{background:#252a26}
 .dark section{max-width:1320px}
 .dark .tag{color:#f3b4a2}
@@ -580,6 +583,8 @@ footer .in{max-width:1320px;margin:auto}
 .cols h4,.cols div:nth-child(n) h4{color:#f3b4a2;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
 .cols a,.cols p{font-size:14px;color:#d1d1cb}
 .cols a:hover{color:#fff}
+.cols .footer-more{display:inline-flex;margin-top:8px;padding:8px 13px;border:1px solid rgba(255,255,255,.24);border-radius:999px;color:#f3b4a2;font-weight:700}
+.cols .footer-more:hover{border-color:#f3b4a2;color:#fff}
 .copy{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);color:#aaa;font-size:13px}
 .drawer{background:#252a26}
 .drawer h4{color:#f3b4a2}
@@ -833,6 +838,7 @@ footer .logo .logo-img{height:46px}
 .sd-points li::before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px}
 .sd-list{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:none;gap:16px 40px}
 .sd-list li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.dark .sd-list li{color:#e3e2dc}
 .sd-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
 .sd-steps li{position:relative;padding:26px 24px;background:#fff;border:1px solid var(--line);border-radius:16px}
 .sd-steps span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:800 16px "Plus Jakarta Sans",sans-serif;margin-bottom:16px}
@@ -995,3 +1001,13 @@ footer .logo .logo-img{height:46px}
 @media(max-width:760px){.shorts-highlight{grid-template-columns:1fr;gap:20px}.shorts-players{grid-template-columns:repeat(3,minmax(130px,1fr))}}
 @media(max-width:560px){.shorts-players{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}.shorts-player{flex:0 0 clamp(140px,43vw,175px);scroll-snap-align:start}}
 
+
+.dd:hover .menu,.dd:focus-within .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(520px,calc(100vw - 32px));max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:12px}
+.menu a{min-width:0;padding:10px 12px;font-size:14px;line-height:1.35}
+.menu .menu-all{grid-column:1/-1;margin-top:4px;border-top:1px solid var(--line);font-weight:700;color:var(--red)}
+.menu .menu-all:hover{color:#fff}
+.tile.has-img{background-size:cover;background-position:center;color:#fff;isolation:isolate}
+.tile.has-img::before{inset:0;width:auto;height:auto;border-radius:inherit;z-index:1;background:linear-gradient(0deg,rgba(18,22,19,.82),rgba(18,22,19,.04) 72%);opacity:1}
+.tile.has-img::after{display:none}
+.tile.has-img>div{position:relative;z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.2)}
+.tile.has-img h3,.tile.has-img small{color:#fff}
