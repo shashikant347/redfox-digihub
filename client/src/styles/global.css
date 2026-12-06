@@ -1002,10 +1002,12 @@ footer .logo .logo-img{height:46px}
 @media(max-width:560px){.shorts-players{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}.shorts-player{flex:0 0 clamp(140px,43vw,175px);scroll-snap-align:start}}
 
 
-.dd:hover .menu,.dd:focus-within .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(520px,calc(100vw - 32px));max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:12px}
-.menu a{min-width:0;padding:10px 12px;font-size:14px;line-height:1.35}
-.menu .menu-all{grid-column:1/-1;margin-top:4px;border-top:1px solid var(--line);font-weight:700;color:var(--red)}
-.menu .menu-all:hover{color:#fff}
+.dd:hover .menu,.dd:focus-within .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(720px,calc(100vw - 32px));max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:12px}
+.menu{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);box-shadow:none;border-top:0}
+.menu a{min-width:0;padding:10px 12px;font-size:14px;line-height:1.35;background:transparent;border-radius:0}
+.menu a:hover{background:transparent;color:var(--red);transform:none}
+.menu .menu-all{grid-column:1/-1;margin-top:4px;border-top:0;font-weight:700;color:var(--red)}
+.menu .menu-all:hover{color:var(--red)}
 .tile.has-img{background-size:cover;background-position:center;color:#fff;isolation:isolate}
 .tile.has-img::before{inset:0;width:auto;height:auto;border-radius:inherit;z-index:1;background:linear-gradient(0deg,rgba(18,22,19,.82),rgba(18,22,19,.04) 72%);opacity:1}
 .tile.has-img::after{display:none}

@@ -97,6 +97,85 @@ export async function seedIfEmpty() {
     console.log('Seeded MySQL from data/content.json');
   }
 
+  // Rename the print design service in databases already seeded from older content.
+  if (!(await Setting.has('_design_print_title_v1'))) {
+    const service = (await Service.list()).find((item) => item.slug === 'graphics-design-print');
+    if (service) {
+      await Service.update(service._id, {
+        title: 'Design & Print',
+        text: service.text,
+        points: service.points,
+        image: service.image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: service.detail,
+      });
+    }
+    await Setting.set('_design_print_title_v1', true);
+    invalidateContent();
+  }
+  // Shorten the brand naming service title in databases already seeded from older content.
+  if (!(await Setting.has('_brand_naming_title_v1'))) {
+    const service = (await Service.list()).find((item) => item.slug === 'brand-naming-logo');
+    if (service) {
+      await Service.update(service._id, {
+        title: 'Brand Naming & Logo',
+        text: service.text,
+        points: service.points,
+        image: service.image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: service.detail,
+      });
+    }
+    await Setting.set('_brand_naming_title_v1', true);
+    invalidateContent();
+  }
+  // Apply shorter service titles to databases already seeded from older content.
+  if (!(await Setting.has('_service_titles_short_v1'))) {
+    const titleUpdates = new Map([
+      ['business-startup-brand-build', 'Startup & Brand Build'],
+      ['company-profile-content-writing', 'Profile & Content'],
+      ['product-development-brand-launch', 'Product Design & Launch'],
+      ['digital-online-google-business-setup', 'Online Business Setup'],
+      ['digital-branding-online-marketing', 'Digital Branding & Marketing'],
+      ['business-development-lead-tracking', 'Business Lead Tracking'],
+      ['ecommerce-marketplace-management', 'SEO & Marketplace'],
+    ]);
+    for (const service of await Service.list()) {
+      const title = titleUpdates.get(service.slug);
+      if (!title) continue;
+      await Service.update(service._id, {
+        title,
+        text: service.text,
+        points: service.points,
+        image: service.image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: service.detail,
+      });
+    }
+    await Setting.set('_service_titles_short_v1', true);
+    invalidateContent();
+  }
+  // Remove the retired Trademark & Company Registration service from existing databases.
+  if (!(await Setting.has('_remove_trademark_service_v1'))) {
+    const service = (await Service.list()).find((item) => item.slug === 'trademark-company-registration');
+    if (service) await Service.remove(service._id);
+    await Setting.set('_remove_trademark_service_v1', true);
+    invalidateContent();
+  }
+  // Refresh an older saved home SEO title that used the previous Studio wording.
+  if (!(await Setting.has('_home_title_online_v1'))) {
+    const seo = (await Setting.get('seo')) || {};
+    const title = seo.pages?.home?.title;
+    if (typeof title === 'string' && /\bstudio\b/i.test(title)) {
+      seo.pages = { ...(seo.pages || {}), home: { ...seo.pages.home, title: title.replace(/\bstudio\b/gi, 'online') } };
+      await Setting.set('seo', seo);
+    }
+    await Setting.set('_home_title_online_v1', true);
+    invalidateContent();
+  }
   // Add the expanded service catalogue to databases seeded before these services were added.
   if (!(await Setting.has('_expanded_services_v1'))) {
     const existing = new Set((await Service.list()).map((service) => service.slug));

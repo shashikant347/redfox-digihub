@@ -546,7 +546,7 @@
     },
     {
       "id": "brand-naming-logo",
-      "title": "Brand Naming & Logo Designing",
+      "title": "Brand Naming & Logo",
       "text": "Build a clear starting point for your brand with a memorable name, a distinctive logo and a visual direction that works across your business.",
       "points": [
         "Brand name directions",
@@ -617,80 +617,8 @@
       }
     },
     {
-      "id": "trademark-company-registration",
-      "title": "Trademark & Company Registration",
-      "text": "Get organised with practical support for company registration and trademark preparation, with clear next steps for the relevant professional or authority.",
-      "points": [
-        "Registration checklist",
-        "Trademark preparation support",
-        "Clear document and next-step guidance"
-      ],
-      "image": "/images/photo-trademark-documents.jpg",
-      "detail": {
-        "headline": "Give your business a clear path to registration",
-        "intro": "Get organised with practical support for company registration and trademark preparation, with clear next steps for the relevant professional or authority.",
-        "benefits": [
-          {
-            "title": "Clear direction",
-            "text": "Agree on the goals, audience and scope before work begins."
-          },
-          {
-            "title": "Made for your business",
-            "text": "Shape the work around your customers, team and budget."
-          },
-          {
-            "title": "Ready to use",
-            "text": "Receive practical outputs and a clear handover for the next step."
-          }
-        ],
-        "deliverables": [
-          "Initial requirements checklist",
-          "Document preparation guidance",
-          "Trademark search and filing coordination",
-          "A clear handover of next steps"
-        ],
-        "steps": [
-          {
-            "title": "Discover",
-            "text": "We learn about your goals, audience and current setup."
-          },
-          {
-            "title": "Plan",
-            "text": "We agree on scope, timeline and the right direction."
-          },
-          {
-            "title": "Create",
-            "text": "We build the work and share it for your feedback."
-          },
-          {
-            "title": "Launch",
-            "text": "We prepare the final files or setup and explain what comes next."
-          }
-        ],
-        "forWho": [
-          "New founders",
-          "Businesses formalising operations",
-          "Brands preparing to protect a name"
-        ],
-        "faqs": [
-          {
-            "q": "What is included in Trademark & Company Registration?",
-            "a": "We agree on a clear scope first, then provide the specific planning, creative or setup work listed for your project."
-          },
-          {
-            "q": "Can this be combined with other services?",
-            "a": "Yes. We can connect this work with related branding, digital, marketing or production services."
-          },
-          {
-            "q": "How do we get started?",
-            "a": "Share your goals and current requirements. We will review them and suggest a practical next step."
-          }
-        ]
-      }
-    },
-    {
       "id": "business-startup-brand-build",
-      "title": "Business Startup & Brand Build",
+      "title": "Startup & Brand Build",
       "text": "Bring the essentials together before launch: a clear business story, a recognisable brand and the digital tools customers need to find you.",
       "points": [
         "Business and audience direction",
@@ -834,7 +762,7 @@
     },
     {
       "id": "graphics-design-print",
-      "title": "Graphics Design & Print",
+      "title": "Design & Print",
       "text": "Create clear, consistent graphics for campaigns, everyday communication and print materials, all aligned with your brand.",
       "points": [
         "Campaign and social graphics",
@@ -906,7 +834,7 @@
     },
     {
       "id": "company-profile-content-writing",
-      "title": "Company Profile & Content Writing",
+      "title": "Profile & Content",
       "text": "Present your company, services and strengths in a polished profile supported by clear, audience-focused writing.",
       "points": [
         "Company profile structure",
@@ -978,7 +906,7 @@
     },
     {
       "id": "product-development-brand-launch",
-      "title": "Product Development & Brand Launch",
+      "title": "Product Design & Launch",
       "text": "Shape the product story, identity and launch materials so customers understand what it is and why it matters.",
       "points": [
         "Product and audience positioning",
@@ -1050,7 +978,7 @@
     },
     {
       "id": "digital-online-google-business-setup",
-      "title": "Digital, Online & Google Business Setup",
+      "title": "Online Business Setup",
       "text": "Set up the core pieces of your online presence, including your Google Business profile and consistent business information.",
       "points": [
         "Google Business profile setup",
@@ -1266,7 +1194,7 @@
     },
     {
       "id": "digital-branding-online-marketing",
-      "title": "Digital Branding & Online Marketing",
+      "title": "Digital Branding & Marketing",
       "text": "Connect your visual identity, content and online campaigns so your business feels consistent wherever customers find you.",
       "points": [
         "Digital brand direction",
@@ -1410,7 +1338,7 @@
     },
     {
       "id": "business-development-lead-tracking",
-      "title": "Business Development & Lead Tracking",
+      "title": "Business Lead Tracking",
       "text": "Create a simple approach to business development and lead tracking so your team can follow up consistently and see what is moving forward.",
       "points": [
         "Lead capture and organisation",
@@ -1554,7 +1482,7 @@
     },
     {
       "id": "ecommerce-marketplace-management",
-      "title": "E-commerce & Marketplace Management",
+      "title": "SEO & Marketplace",
       "text": "Improve product listings, store operations and marketplace activity so customers get a consistent experience across your sales channels.",
       "points": [
         "Product listing management",
