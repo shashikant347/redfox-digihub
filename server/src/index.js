@@ -67,6 +67,9 @@ app.get('/sitemap.xml', async (req, res, next) => {
 const indexFile = path.join(config.clientDist, 'index.html');
 if (fs.existsSync(indexFile)) {
   const template = fs.readFileSync(indexFile, 'utf-8');
+  // Old search results may still link to the physical HTML file. Keep that
+  // legacy URL on the canonical homepage instead of rendering the SPA's 404.
+  app.get('/index.html', (_req, res) => res.redirect(301, '/'));
   app.use(express.static(config.clientDist, { maxAge: config.isProd ? '1d' : 0, index: false }));
   app.get('*', async (req, res, next) => {
     try {
