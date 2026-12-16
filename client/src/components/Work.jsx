@@ -3,7 +3,20 @@ import { Link } from 'react-router-dom';
 import { assetUrl } from '../api/config.js';
 
 /** preview = home page version: 3 tiles, no filter, link to the full Work page. */
-export default function Work({ filters, items, preview = false, heading = true, tag, title, lead }) {
+const VISIBLE_FILTERS = [
+  { key: 'brand-naming-logo', label: 'Logo Design' },
+  { key: 'brand', label: 'Brand Design' },
+  { key: 'digital-branding-online-marketing', label: 'Digital Branding' },
+  { key: 'web', label: 'Web Design' },
+  { key: 'ecommerce-app', label: 'E-commerce & App Design' },
+];
+
+export default function Work({ filters = [], items, preview = false, heading = true, tag, title, lead }) {
+  const availableKeys = new Set(filters.map((item) => item.key));
+  const visibleFilters = [
+    { key: 'all', label: 'All' },
+    ...VISIBLE_FILTERS.filter((item) => availableKeys.has(item.key)),
+  ];
   const [filter, setFilter] = useState('all');
   const shown = preview ? items.slice(0, 3) : items;
 
@@ -18,7 +31,7 @@ export default function Work({ filters, items, preview = false, heading = true, 
       )}
       {!preview && (
         <div className="fil" id="f">
-          {filters.map((f) => (
+          {visibleFilters.map((f) => (
             <button key={f.key} type="button" className={filter === f.key ? 'on' : undefined} onClick={() => setFilter(f.key)}>
               {f.label}
             </button>

@@ -63,7 +63,7 @@ export async function getContent() {
 /** Service names accepted by the quote form (service titles + "Multiple services"). */
 export async function getServiceOptions() {
   const content = await getContent();
-  return [...content.services.map((s) => s.title), 'Multiple services'];
+  return [...content.services.slice(-12).map((s) => s.title), 'Multiple services'];
 }
 
 /** First start: copy data/content.json into MySQL. Runs only once. */
@@ -174,6 +174,141 @@ export async function seedIfEmpty() {
       await Setting.set('seo', seo);
     }
     await Setting.set('_home_title_online_v1', true);
+    invalidateContent();
+  }
+  // Apply the first approved REDFOX web-content document to seeded databases.
+  if (!(await Setting.has('_web_content_a_v1'))) {
+    const pages = (await Setting.get('pages')) || {};
+    await Setting.set('pages', {
+      ...pages,
+      'home.chip': 'Advertising & Marketing',
+      'home.title1': 'Concept. Build.',
+      'home.titleAccent': 'Grow.',
+      'home.text': 'We are a leading, innovative advertising and marketing firm. We bring fresh, inspiring ideas and exceptional solutions capable of elevating your brand and business to new heights.',
+      'services.lead': 'Choose one or several services. We are ready to collaborate with you to align our solutions with your needs and budget.',
+      'about.storyTag': 'Our story',
+      'about.storyTitle': 'Creative ideas with practical impact',
+    });
+
+    const about = (await Setting.get('about')) || {};
+    await Setting.set('about', {
+      ...about,
+      title: 'About REDFOX',
+      lead: 'Since beginning our creative journey in 2011, we have remained committed to delivering innovative, unique and high-quality solutions that accelerate your brand’s digital transformation.',
+      story: [
+        'In today’s digital era, we bring online and offline branding together through creative concept design, modern technology, AI-powered assets, business websites, e-commerce platforms and app design.',
+        'Our creative approach goes beyond conventional boundaries to meet each brand’s needs. We develop original, distinctive concepts and hold every project to a high standard.',
+        'The REDFOX team focuses on exceptional work and impactful creative results through a practical, hands-on approach.',
+      ],
+      quote: 'Fresh ideas. Practical work. Creative results.',
+    });
+    await Setting.set('checklist', [
+      'Research and planning',
+      'Business ideas and concepts',
+      'Impactful promotion and outreach',
+      'Customized solutions for brand growth',
+      'Clear and transparent collaboration',
+    ]);
+
+    const documentServiceUpdates = [
+      {
+        slug: 'brand-naming-logo',
+        title: 'Brand Naming & Logo',
+        text: 'We develop fresh, distinctive brand names and customized logos that bring your vision to life and make your business recognizable.',
+        points: ['Brand name options', 'Primary and alternate logo designs', 'Distinct visual typography', 'Memorable slogans'],
+        detail: {
+          headline: 'A distinctive name and logo for your brand',
+          intro: 'Your logo gives your business a unique identity. A customized logo can tell your story at a glance and create a memorable look across app icons, packaging and storefronts.',
+          benefits: [
+            { title: 'Stand apart', text: 'Distinctive naming and design help customers recognize your business.' },
+            { title: 'Tell your story', text: 'A considered visual identity communicates what your brand stands for.' },
+            { title: 'Stay consistent', text: 'Use your identity across digital, print and physical touchpoints.' },
+          ],
+          deliverables: ['Brand name options', 'Primary and alternate logo designs', 'Distinct visual typography identity', 'Fresh, memorable slogans'],
+          steps: [
+            { title: 'Discover', text: 'We learn about your vision, objectives and audience.' },
+            { title: 'Explore', text: 'We develop naming and visual directions for your review.' },
+            { title: 'Refine', text: 'We improve the selected direction with your feedback.' },
+            { title: 'Deliver', text: 'We prepare the final identity files for use across your brand.' },
+          ],
+          forWho: ['New businesses', 'Businesses refreshing their identity', 'Founders preparing to launch'],
+          faqs: [
+            { q: 'What is included in Brand Naming & Logo?', a: 'The scope can include name options, logo concepts, typography and slogans, based on the requirements we agree together.' },
+            { q: 'Can the logo work across print and digital?', a: 'Yes. We prepare the agreed logo files for the places your business needs to use them.' },
+            { q: 'How do we get started?', a: 'Tell us about your business, audience and goals. We will recommend a practical scope.' },
+          ],
+        },
+      },
+      {
+        slug: 'concept-creative',
+        title: 'Concept & Creative',
+        text: 'We develop original concepts that build brand awareness, support promotion and help your products stand out.',
+        points: ['Product and packaging design', 'Eye-catching compositions and taglines', 'Creative brand promotion', 'Distinctive product naming options'],
+        detail: {
+          headline: 'Fresh concepts built around your business',
+          intro: 'We create original concepts that strengthen brand awareness and support product sales. Our team looks for gaps in your current branding and turns business challenges into opportunities through thoughtful creative work.',
+          benefits: [
+            { title: 'Find a direction', text: 'Explore creative routes shaped around your brand and audience.' },
+            { title: 'Make an impact', text: 'Use distinctive design and messages to make your brand more memorable.' },
+            { title: 'Move into action', text: 'Turn selected concepts into practical designs and campaign materials.' },
+          ],
+          deliverables: ['Product and packaging design', 'Compositions and taglines', 'Brand promotion concepts', 'Product naming options'],
+          steps: [
+            { title: 'Understand', text: 'We learn about your brand, product and audience.' },
+            { title: 'Explore', text: 'We develop original creative directions for your goals.' },
+            { title: 'Refine', text: 'We improve the selected concept using your feedback.' },
+            { title: 'Prepare', text: 'We ready the approved direction for design or production.' },
+          ],
+          forWho: ['Brands planning a campaign', 'Businesses launching a product', 'Teams refreshing their creative'],
+          faqs: [
+            { q: 'What does Concept & Creative include?', a: 'It can include product and packaging design, compositions, taglines, promotion ideas and product naming, based on your brief.' },
+            { q: 'Can you work with our existing brand?', a: 'Yes. We can build new concepts around your current identity and business goals.' },
+            { q: 'How do we get started?', a: 'Share your brief, audience and objectives. We will suggest a clear creative scope.' },
+          ],
+        },
+      },
+      {
+        slug: 'digital-branding-online-marketing',
+        title: 'Digital Branding & Marketing',
+        text: 'We strengthen your online presence with consistent visual design, useful content and digital campaigns that engage customers.',
+        points: ['Online platform development', 'Strategic campaign planning', 'Social media content design', 'Management and operations'],
+        detail: {
+          headline: 'Build a clear, consistent presence online',
+          intro: 'We shape your online identity through visual style, voice, story and promises. Creative content and digital campaigns help attract customers, promote products and offers, build trust and reach beyond your local market.',
+          benefits: [
+            { title: 'Stay consistent', text: 'Connect your visual identity and message across online channels.' },
+            { title: 'Reach customers', text: 'Use relevant content and campaigns to engage a wider audience.' },
+            { title: 'Support sales', text: 'Promote your products and offers with clear, creative communication.' },
+          ],
+          deliverables: ['Online platform development', 'Strategic campaign planning', 'Social media content design', 'Digital channel management'],
+          steps: [
+            { title: 'Discover', text: 'We learn about your business, audience and current online presence.' },
+            { title: 'Plan', text: 'We agree on channels, content and campaign priorities.' },
+            { title: 'Create', text: 'We prepare visual content and campaign materials.' },
+            { title: 'Manage', text: 'We support agreed operations and review what to improve next.' },
+          ],
+          forWho: ['Brands building awareness', 'Businesses promoting products and offers', 'Teams growing beyond their local market'],
+          faqs: [
+            { q: 'What is included in digital branding and marketing?', a: 'The scope may include platform development, campaign planning, social content and agreed channel operations.' },
+            { q: 'Can you help our business reach customers outside our city?', a: 'Yes. We can plan digital communication for the markets and audiences you want to reach.' },
+            { q: 'How do we get started?', a: 'Tell us about your business, customers and goals. We will recommend a plan that fits your needs.' },
+          ],
+        },
+      },
+    ];
+    for (const update of documentServiceUpdates) {
+      const service = (await Service.list()).find((item) => item.slug === update.slug);
+      if (service) await Service.update(service._id, {
+        title: update.title,
+        text: update.text,
+        points: update.points,
+        image: service.image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: update.detail,
+      });
+    }
+    await Setting.set('_web_content_a_v1', true);
     invalidateContent();
   }
   // Add the expanded service catalogue to databases seeded before these services were added.

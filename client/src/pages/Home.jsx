@@ -19,13 +19,13 @@ export default function Home({ content }) {
     <main>
       <Hero p={pages.home} />
       <Marquee words={services.map((s) => s.title)} repeat={4} />
-      <AboutIntro checklist={content.checklist} stats={content.stats} />
+      <AboutIntro checklist={content.checklist} stats={content.stats} about={content.about} />
       <Services services={services} />
       <Why items={content.why} {...pages.why} />
       <InfoCards {...extra.approach} />
       <Work filters={content.workFilters} items={content.work} preview {...pages.work} />
       <Reviews whatsapp={brand.whatsapp} />
-      <VideoShowcase channel={brand.social?.find((item) => item.id === 'youtube')?.url} />
+      <VideoShowcase channel={brand.social?.find((item) => item.id === 'youtube')?.url} social={brand.social} />
       <InfoCards {...extra.industries} variant="chips" />
       <Band title={pages.band.title} />
       <Marquee words={['Design. Build. Grow.']} repeat={8} className="mq sun rev" />

@@ -16,10 +16,13 @@ export default function AboutPage({ content }) {
   return (
     <main>
       {/* 1. Hero */}
-      <section className="ab-hero">
+      <section className="ab-hero about-page">
         <div className="ab-hero-copy">
           <Breadcrumb current="About" />
-          <h1 className="rvx">{about.title}</h1>
+          <span className="about-eyebrow"><i aria-hidden="true" /> Since 2011 <b>·</b> Patna, India</span>
+          <h1 className="rvx about-title">
+            {about.title.split('REDFOX')[0]}<span>{about.title.includes('REDFOX') ? 'REDFOX' : ''}</span>
+          </h1>
           <p className="lead rvx">{about.lead}</p>
           <div className="cta rvx">
             <Link className="btn" to="/contact">Get quote</Link>

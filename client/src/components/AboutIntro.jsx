@@ -2,16 +2,15 @@ import { Link } from 'react-router-dom';
 import Stat from './Stat.jsx';
 
 /** Short About block for the home page (the full story is on /about). */
-export default function AboutIntro({ checklist, stats }) {
+export default function AboutIntro({ checklist, stats, about }) {
   return (
     <section id="about">
       <div className="two">
         <div>
           <span className="tag">About REDFOX</span>
-          <h2>One team for your whole brand</h2>
+          <h2>Learn More About Us</h2>
           <p className="lead" style={{ fontSize: 19, maxWidth: '66ch' }}>
-            REDFOX designs the brand, builds the website, shoots the photos and runs the campaigns, so everything looks and
-            sounds like one business. We plan first, then make it to your budget.
+            {about.lead}
           </p>
           <ul className="chk">
             {checklist.map((item) => (<li key={item}>{item}</li>))}

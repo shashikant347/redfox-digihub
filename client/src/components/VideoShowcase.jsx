@@ -4,15 +4,16 @@ const videos = [
   { number: '03', title: 'Built to grow', kind: 'Our services' },
 ];
 const shorts = [
-  { id: 'ZukQDeW0tjg', title: 'Red Fox Short 01' },
-  { id: 'Q4yfAqX8LEk', title: 'Red Fox Short 02' },
-  { id: 'ZiQBTgi8Ivc', title: 'Red Fox Short 03' },
+  { id: 'ZukQDeW0tjg', title: 'Red Fox Short 01', platform: 'Facebook', socialId: 'facebook' },
+  { id: 'Q4yfAqX8LEk', title: 'Red Fox Short 02', platform: 'Instagram', socialId: 'instagram' },
+  { id: 'ZiQBTgi8Ivc', title: 'Red Fox Short 03', platform: 'LinkedIn', socialId: 'linkedin' },
 ];
 
-export default function VideoShowcase({ channel = 'https://www.youtube.com/@redfoxonline' }) {
+export default function VideoShowcase({ channel = 'https://www.youtube.com/@redfoxonline', social = [] }) {
   const channelUrl = channel || 'https://www.youtube.com/@redfoxonline';
   const handle = channelUrl.match(/@([^/?]+)/)?.[1] || 'redfoxonline';
   const featuredVideoId = 'h4V5lRwVksc';
+  const socialUrls = Object.fromEntries(social.map((item) => [item.id, item.url]));
 
   return (
     <section className="video-showcase" aria-labelledby="video-showcase-title">
@@ -57,7 +58,7 @@ export default function VideoShowcase({ channel = 'https://www.youtube.com/@redf
 
       <div className="shorts-highlight">
         <div className="shorts-copy">
-          <span className="video-kicker"><i /> YouTube Shorts</span>
+          <span className="video-kicker"><i /> Facebook / Instagram / LinkedIn videos</span>
           <h3>Big ideas.<br /><span>Short stories.</span></h3>
           <p>Quick creative inspiration and Red Fox moments, made for the scroll.</p>
           <a href={`${channelUrl.replace(/\/$/, '')}/shorts`} target="_blank" rel="noopener noreferrer">Explore more Shorts <span aria-hidden="true">&#8599;</span></a>
@@ -73,6 +74,7 @@ export default function VideoShowcase({ channel = 'https://www.youtube.com/@redf
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               />
+              <a className="shorts-social-link" href={socialUrls[short.socialId] || '#'} target="_blank" rel="noopener noreferrer" aria-label={`Open ${short.title} on ${short.platform}`}><span>Watch on {short.platform}</span></a>
             </div>
           ))}
         </div>

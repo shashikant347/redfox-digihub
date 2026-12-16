@@ -7,7 +7,7 @@ import SocialLinks from './SocialLinks.jsx';
 const EMPTY = { name: '', contact: '', service: '', details: '', website: '' };
 
 export default function Quote({ brand, services, image }) {
-  const options = [...services.map((s) => s.title), 'Multiple services'];
+  const options = [...services.slice(-12).map((s) => s.title), 'Multiple services'];
   const [params] = useSearchParams();
   const wanted = params.get('service');
   const first = options.includes(wanted) ? wanted : options[0];
