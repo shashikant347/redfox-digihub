@@ -728,6 +728,19 @@ export async function seedIfEmpty() {
     invalidateContent();
   }
 
+  if (!(await Setting.has('_about_photography_svg_fallback_v1'))) {
+    const about = (await Setting.get('about')) || {};
+    const team = (about.team || []).map((person) => {
+      const role = String(person.role || '').toLowerCase();
+      return role.includes('photograph') || role.includes('photo, video')
+        ? { ...person, image: '/images/team-photography.svg' }
+        : person;
+    });
+    await Setting.set('about', { ...about, team });
+    await Setting.set('_about_photography_svg_fallback_v1', true);
+    invalidateContent();
+  }
+
 }
 
 
