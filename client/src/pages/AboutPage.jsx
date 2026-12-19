@@ -19,7 +19,7 @@ export default function AboutPage({ content }) {
       <section className="ab-hero about-page">
         <div className="ab-hero-copy">
           <Breadcrumb current="About" />
-          <span className="about-eyebrow"><i aria-hidden="true" /> Since 2011 <b>·</b> Patna, India</span>
+          <span className="about-eyebrow"><i aria-hidden="true" /> Since 2011 <b>·</b> Noida, India</span>
           <h1 className="rvx about-title">
             {about.title.split('REDFOX')[0]}<span>{about.title.includes('REDFOX') ? 'REDFOX' : ''}</span>
           </h1>

@@ -18,7 +18,7 @@ export default function Reviews({ whatsapp }) {
           <h3>Your words could be featured here.</h3>
           <p>Worked with us? Tell us what went well. We’d love to hear from you.</p>
           <span className="reviews-note-line" />
-          <small>REDFOX · PATNA</small>
+          <small>REDFOX · NOIDA</small>
         </article>
       </div>
     </section>

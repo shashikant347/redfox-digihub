@@ -5,9 +5,15 @@ import { assetUrl } from '../api/config.js';
 import SocialLinks from './SocialLinks.jsx';
 
 const EMPTY = { name: '', contact: '', service: '', details: '', website: '' };
+const highlightOnline = (value) => {
+  const text = String(value || '');
+  const index = text.toLowerCase().indexOf('online');
+  if (index < 0) return text;
+  return <>{text.slice(0, index)}<span className="qt-online-mark">{text.slice(index, index + 6)}</span>{text.slice(index + 6)}</>;
+};
 
 export default function Quote({ brand, services, image }) {
-  const options = [...services.slice(-12).map((s) => s.title), 'Multiple services'];
+  const options = [...services.map((s) => s.title), 'Multiple services'];
   const [params] = useSearchParams();
   const wanted = params.get('service');
   const first = options.includes(wanted) ? wanted : options[0];
@@ -112,7 +118,7 @@ export default function Quote({ brand, services, image }) {
             <h3>Contact</h3>
             <a className="qt-row-link" href={`https://${brand.website.replace('https://', '').replace('http://', '')}`} target="_blank" rel="noopener noreferrer">
               <span className="qt-ico"><Icon d={I.globe} /></span>
-              <span><small>Website</small>{brand.website}</span>
+              <span><small>Website</small>{highlightOnline(brand.website)}</span>
             </a>
             <a className="qt-row-link" href={brand.phoneHref}>
               <span className="qt-ico"><Icon d={I.phone} /></span>
@@ -120,11 +126,11 @@ export default function Quote({ brand, services, image }) {
             </a>
             <a className="qt-row-link" href={`mailto:${brand.email}`}>
               <span className="qt-ico"><Icon d={I.mail} /></span>
-              <span><small>Email</small>{brand.email}</span>
+              <span><small>Email</small>{highlightOnline(brand.email)}</span>
             </a>
             <a className="qt-row-link" href={brand.mapUrl} target="_blank" rel="noopener noreferrer">
               <span className="qt-ico"><Icon d={I.pin} /></span>
-              <span><small>Address</small>{brand.address}</span>
+              <span><small>Office Address</small>{brand.address}</span>
             </a>
             <a className="btn qt-wa" href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
               <Icon d={I.wa} /> Chat on WhatsApp
@@ -137,3 +143,5 @@ export default function Quote({ brand, services, image }) {
     </section>
   );
 }
+
+

@@ -9,7 +9,7 @@ export const PAGE_SCHEMA = [
       f('home.chip', 'Small tag above the heading', 'creating next', { max: 40 }),
       f('home.title1', 'Heading, line 1', 'Design. Build.', { max: 60 }),
       f('home.titleAccent', 'Heading, line 2 (coloured word)', 'Grow.', { max: 40 }),
-      f('home.text', 'Text under the heading', 'Branding, websites, marketing and Photo, Video & Reel from one team. Tell us what you need and get a quote.', { area: true, max: 300 }),
+      f('home.text', 'Text under the heading', 'Branding, websites, marketing, photography and videography from one team. Tell us what you need and get a quote.', { area: true, max: 300 }),
       f('home.btnPrimary', 'Main button text', 'Get quote', { max: 30 }),
       f('home.btnSecondary', 'Second button text', 'Our services', { max: 30 }),
     ],
@@ -88,10 +88,10 @@ export function buildPages(stored = {}) {
 }
 
 export const SEO_PAGES = [
-  { key: 'home', label: 'Home', title: 'REDFOX — online', description: 'Branding, websites, marketing and Photo, Video & Reel from one team. Tell us what you need and get a quote.' },
-  { key: 'about', label: 'About', title: 'About us', description: 'REDFOX is an advertising and marketing online. Design, development, Photo, Video & Reel and marketing in one team.' },
-  { key: 'services', label: 'Services', title: 'Services', description: 'Brand design, web development, web design, digital marketing, Photo, Video & Reel and graphic design from one team.' },
-  { key: 'work', label: 'Work', title: 'Our work', description: 'Browse sample concepts for branding, websites, marketing and Photo, Video & Reel.' },
+  { key: 'home', label: 'Home', title: 'REDFOX — online', description: 'Branding, websites, marketing, photography and videography from one team. Tell us what you need and get a quote.' },
+  { key: 'about', label: 'About', title: 'About us', description: 'REDFOX is an advertising and marketing online. Design, development, photography, videography and marketing in one team.' },
+  { key: 'services', label: 'Services', title: 'Services', description: 'Explore 12 services, including brand naming, creative, digital marketing, web development, e-commerce, SEO, photography, content, advertising and software.' },
+  { key: 'work', label: 'Work', title: 'Our work', description: 'Browse sample concepts for branding, websites, marketing, photography and videography.' },
   { key: 'process', label: 'Process', title: 'How we work', description: 'Six clear steps from your first message to results. See how a REDFOX project runs.' },
   { key: 'faq', label: 'FAQ', title: 'Questions', description: 'Quick answers about quotes, timelines, pricing and how we work.' },
   { key: 'contact', label: 'Contact', title: 'Contact us', description: 'Tell us what you need. We reply with a plan, timeline and quote.' },
@@ -107,3 +107,4 @@ export function buildSeo(stored = {}) {
   }
   return { siteName: stored?.siteName || 'REDFOX', pages };
 }
+

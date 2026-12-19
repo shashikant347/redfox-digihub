@@ -34,6 +34,12 @@ export function publicService(s) {
 export async function getContent() {
   if (cache) return cache;
   const [services, work, s] = await Promise.all([Service.list(), WorkItem.list(), Setting.all()]);
+  const serviceIds = new Set(services.map((service) => service.slug));
+  const workByService = new Map();
+  for (const item of work) {
+    if (serviceIds.has(item.category) && !workByService.has(item.category)) workByService.set(item.category, item);
+  }
+  const publicWork = services.map((service) => workByService.get(service.slug)).filter(Boolean);
   cache = {
     brand: s.brand || {},
     services: services.map(publicService),
@@ -42,7 +48,7 @@ export async function getContent() {
     why: s.why || [],
     process: s.process || [],
     workFilters: s.workFilters || [],
-    work: work.map((w, i) => ({
+    work: publicWork.map((w, i) => ({
       id: String(w._id),
       category: w.category,
       kind: w.kind,
@@ -63,7 +69,7 @@ export async function getContent() {
 /** Service names accepted by the quote form (service titles + "Multiple services"). */
 export async function getServiceOptions() {
   const content = await getContent();
-  return [...content.services.slice(-12).map((s) => s.title), 'Multiple services'];
+  return [...content.services.map((s) => s.title), 'Multiple services'];
 }
 
 /** First start: copy data/content.json into MySQL. Runs only once. */
@@ -543,4 +549,162 @@ export async function seedIfEmpty() {
     invalidateContent();
     console.log('Updated industries list');
   }
+  // Keep only the 12 ordered services approved in REDFOX ONLINE WEB CONTENT A.
+  if (!(await Setting.has('_doc_a_services_v1'))) {
+    const current = await Service.list();
+    const allowed = new Set(seed.services.map((service) => service.id));
+    for (const service of current) {
+      if (!allowed.has(service.slug)) await Service.remove(service._id);
+    }
+    const remaining = await Service.list();
+    const bySlug = new Map(remaining.map((service) => [service.slug, service]));
+    const orderedIds = [];
+    for (const [order, seeded] of seed.services.entries()) {
+      const existing = bySlug.get(seeded.id);
+      if (existing) {
+        await Service.update(existing._id, {
+          title: seeded.title,
+          text: seeded.text,
+          points: seeded.points,
+          image: existing.image || seeded.image,
+          seoTitle: seeded.seoTitle || seeded.title,
+          seoDescription: seeded.seoDescription || seeded.text,
+          detail: seeded.detail,
+        });
+        orderedIds.push(existing._id);
+      } else {
+        const created = await Service.create({
+          slug: seeded.id,
+          title: seeded.title,
+          text: seeded.text,
+          points: seeded.points,
+          image: seeded.image,
+          seoTitle: seeded.seoTitle || seeded.title,
+          seoDescription: seeded.seoDescription || seeded.text,
+          detail: seeded.detail,
+          order,
+        });
+        orderedIds.push(created._id);
+      }
+    }
+    await Service.reorder(orderedIds);
+    const seo = (await Setting.get('seo')) || {};
+    const seoPages = seo.pages || {};
+    const oldServicesDescription = 'Brand design, web development, web design, digital marketing, Photo, Video & Reel and graphic design from one team.';
+    if (seoPages.services?.description === oldServicesDescription) {
+      seoPages.services = {
+        ...seoPages.services,
+        description: 'Explore 12 services, including brand naming, creative, digital marketing, web development, e-commerce, SEO, photography, content, advertising and software.',
+      };
+      await Setting.set('seo', { ...seo, pages: seoPages });
+    }
+    const pageCopy = (await Setting.get('pages')) || {};
+    if (typeof pageCopy['home.text'] === 'string' && pageCopy['home.text'].includes('Photo, Video & Reel')) {
+      pageCopy['home.text'] = pageCopy['home.text'].replace('Photo, Video & Reel', 'photography and videography');
+      await Setting.set('pages', pageCopy);
+    }
+    const aboutCopy = (await Setting.get('about')) || {};
+    if (Array.isArray(aboutCopy.team)) {
+      const team = aboutCopy.team.map((person) => person.role === 'Photo, Video & Reel'
+        ? { ...person, role: 'Photography and Videography' }
+        : person);
+      if (team.some((person, index) => person !== aboutCopy.team[index])) {
+        await Setting.set('about', { ...aboutCopy, team });
+      }
+    }
+    const whyCopy = (await Setting.get('why')) || [];
+    const updatedWhy = whyCopy.map((item) => typeof item.text === 'string' && item.text.includes('Photo, Video & Reel')
+      ? { ...item, text: item.text.replace('Photo, Video & Reel', 'photography and videography') }
+      : item);
+    if (updatedWhy.some((item, index) => item !== whyCopy[index])) await Setting.set('why', updatedWhy);
+    await Setting.set('_doc_a_services_v1', true);
+    invalidateContent();
+    console.log('Updated services to the approved 12-service list');
+  }
+  // Keep one public work sample for each approved service, in the same order.
+  if (!(await Setting.has('_doc_a_work_v1'))) {
+    const categoryAliases = new Map([
+      ['brand-naming-logo', ['brand-naming-logo']],
+      ['concept-creative', ['concept-creative']],
+      ['digital-branding-online-marketing', ['digital-branding-online-marketing']],
+      ['web-development', ['business-website-software', 'web-development']],
+      ['ecommerce-app', ['ecommerce-app']],
+      ['ecommerce-marketplace-management', ['ecommerce-marketplace-management']],
+      ['Photo, Video & Reel', ['photo', 'Photo, Video & Reel']],
+      ['company-profile-content-writing', ['company-profile-content-writing']],
+      ['graphics-design-print', ['graphics-design-print']],
+      ['tvc-videos-reels', ['tvc-videos-reels']],
+      ['digital-online-google-business-setup', ['digital-online-google-business-setup']],
+      ['apis-ai-solutions', ['apis-ai-solutions']],
+    ]);
+    const currentWork = await WorkItem.list();
+    const used = new Set();
+    const orderedWorkIds = [];
+    for (const [order, service] of seed.services.entries()) {
+      const seeded = seed.work.find((item) => item.category === service.id);
+      let item = seeded && currentWork.find((work) => work.title === seeded.title && !used.has(work._id));
+      item ||= currentWork.find((work) => categoryAliases.get(service.id)?.includes(work.category) && !used.has(work._id));
+      if (item) {
+        await WorkItem.update(item._id, { ...item, category: service.id, kind: service.title });
+      } else if (seeded) {
+        item = await WorkItem.create({ ...seeded, order });
+      }
+      if (item) {
+        used.add(item._id);
+        orderedWorkIds.push(item._id);
+      }
+    }
+    await WorkItem.reorder(orderedWorkIds);
+    await Setting.set('workFilters', seed.workFilters);
+    await Setting.set('_doc_a_work_v1', true);
+    invalidateContent();
+    console.log('Limited public work to the approved 12 services');
+  }
+  if (!(await Setting.has("_office_address_noida_v1"))) {
+    const brand = (await Setting.get("brand")) || {};
+    await Setting.set("brand", { ...brand, address: "M50, Sector 66, Noida, Uttar Pradesh, India", mapUrl: "https://www.google.com/maps/search/?api=1&query=M50%2C+Sector+66%2C+Noida%2C+Uttar+Pradesh%2C+India" });
+    const faq = (await Setting.get("faq")) || [];
+    await Setting.set("faq", faq.map((item) => typeof item.a === "string" ? { ...item, a: item.a.replace("Rajendra Nagar, Patna, Bihar", "M50, Sector 66, Noida, Uttar Pradesh") } : item));
+    await Setting.set("_office_address_noida_v1", true);
+    invalidateContent();
+  }
+  if (!(await Setting.has('_service_cover_svgs_v1'))) {
+    const imageBySlug = new Map([
+      ['brand-naming-logo', '/images/service-cover-01-brand-naming-logo.svg'],
+      ['concept-creative', '/images/service-cover-02-concept-creativity.svg'],
+      ['digital-branding-online-marketing', '/images/service-cover-03-digital-branding-marketing.svg'],
+      ['web-development', '/images/service-cover-04-web-design-development.svg'],
+      ['ecommerce-app', '/images/service-cover-05-ecommerce-apps.svg'],
+      ['ecommerce-marketplace-management', '/images/service-cover-06-seo-marketplaces.svg'],
+      ['Photo, Video & Reel', '/images/service-cover-07-photography-videography.svg'],
+      ['company-profile-content-writing', '/images/service-cover-08-brand-profiles-content.svg'],
+      ['graphics-design-print', '/images/service-cover-09-graphics-design-print.svg'],
+      ['tvc-videos-reels', '/images/service-cover-10-video-audio-advertising.svg'],
+      ['digital-online-google-business-setup', '/images/service-cover-11-google-meta-business-setup.svg'],
+      ['apis-ai-solutions', '/images/service-cover-12-apis-ai-software.svg']
+    ]);
+    for (const service of await Service.list()) {
+      const image = imageBySlug.get(service.slug);
+      if (!image) continue;
+      await Service.update(service._id, {
+        title: service.title,
+        text: service.text,
+        points: service.points,
+        image,
+        seoTitle: service.seoTitle,
+        seoDescription: service.seoDescription,
+        detail: service.detail,
+      });
+    }
+    await Setting.set('_service_cover_svgs_v1', true);
+    invalidateContent();
+  }
+
 }
+
+
+
+
+
+
+

@@ -6,7 +6,7 @@ export default function FindUs({ brand, cta = true }) {
       <div className="find-box rvx">
         <div>
           <span className="tag">Find us</span>
-          <h2>Visit our online in Patna</h2>
+          <h2>Visit our office in Noida</h2>
           <p className="lead">Drop in, call or send us your brief online. We are happy to talk about your project.</p>
           <div className="cta">
             <a className="btn" href={brand.mapUrl} target="_blank" rel="noopener noreferrer">Open in Maps</a>
@@ -15,6 +15,7 @@ export default function FindUs({ brand, cta = true }) {
         </div>
         <address>
           <b>{brand.name} {brand.tagline}</b>
+          <b>Office Address</b>
           <span>{brand.address}</span>
           <a href={brand.phoneHref}>{brand.phone}</a>
           <span>{brand.email}</span>

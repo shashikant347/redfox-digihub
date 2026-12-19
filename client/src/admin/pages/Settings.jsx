@@ -24,7 +24,7 @@ function Brand() {
       <Field label="Email"><Input type="email" value={b.email} onChange={set('email')} /></Field>
       <Field label="Phone"><Input value={b.phone} onChange={set('phone')} placeholder="+91 97096 00011" /></Field>
       <Field label="WhatsApp link" hint="e.g. https://wa.me/919709600011"><Input value={b.whatsapp} onChange={set('whatsapp')} /></Field>
-      <Field label="Address"><Input value={b.address} onChange={set('address')} /></Field>
+      <Field label="Office Address"><Input value={b.address} onChange={set('address')} /></Field>
       <Field label="Google Maps link"><Input value={b.mapUrl} onChange={set('mapUrl')} /></Field>
       <Field label="Social links">
         <ListEditor
