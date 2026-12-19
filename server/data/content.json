@@ -1242,8 +1242,8 @@
   ],
   "images": {
     "aboutHero": {
-      "src": "/images/photo-brand-workspace.jpg",
-      "alt": "A creative workspace with a laptop and brand identity materials"
+      "src": "/images/about-us-fox.svg",
+      "alt": "REDFOX fox illustration for the About Us page."
     },
     "aboutStory": {
       "src": "/images/about-story.svg",

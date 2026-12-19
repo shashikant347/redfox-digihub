@@ -700,6 +700,34 @@ export async function seedIfEmpty() {
     invalidateContent();
   }
 
+  if (!(await Setting.has('_about_hero_service_cover_v1'))) {
+    const images = (await Setting.get('images')) || {};
+    await Setting.set('images', {
+      ...images,
+      aboutHero: {
+        ...(images.aboutHero || {}),
+        src: '/images/service-cover-01-brand-naming-logo.svg',
+        alt: 'Brand identity materials representing REDFOX brand naming and logo design',
+      },
+    });
+    await Setting.set('_about_hero_service_cover_v1', true);
+    invalidateContent();
+  }
+
+  if (!(await Setting.has('_about_hero_fox_svg_v1'))) {
+    const images = (await Setting.get('images')) || {};
+    await Setting.set('images', {
+      ...images,
+      aboutHero: {
+        ...(images.aboutHero || {}),
+        src: '/images/about-us-fox.svg',
+        alt: 'REDFOX fox illustration for the About Us page.',
+      },
+    });
+    await Setting.set('_about_hero_fox_svg_v1', true);
+    invalidateContent();
+  }
+
 }
 
 
