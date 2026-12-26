@@ -20,6 +20,7 @@ function Brand() {
       <Notice notice={notice} />
       <Field label="online name"><Input value={b.name} onChange={set('name')} /></Field>
       <Field label="Tagline"><Input value={b.tagline} onChange={set('tagline')} /></Field>
+      <Field label="Motto (used in the bottom banner and footer)"><Input value={b.motto} onChange={set('motto')} maxLength={60} /></Field>
       <Field label="Website"><Input value={b.website} onChange={set('website')} /></Field>
       <Field label="Email"><Input type="email" value={b.email} onChange={set('email')} /></Field>
       <Field label="Phone"><Input value={b.phone} onChange={set('phone')} placeholder="+91 97096 00011" /></Field>
@@ -65,6 +66,30 @@ function Password() {
   );
 }
 
+function InquiryEmails() {
+  const [text, setText] = useState('');
+  const [notice, setNotice] = useState(null);
+  useEffect(() => { api.getInquiryEmails().then((r) => setText(r.emails.join('\n'))).catch((e) => setNotice({ type: 'error', text: e.message })); }, []);
+  async function save(e) {
+    e.preventDefault();
+    try {
+      const emails = text.split(/[\s,;]+/).map((v) => v.trim()).filter(Boolean);
+      const r = await api.saveInquiryEmails(emails);
+      setText(r.emails.join('\n'));
+      setNotice({ type: 'ok', text: 'Inquiry notifications will be sent to these addresses.' });
+    } catch (err) { setNotice({ type: 'error', text: err.message }); }
+  }
+  return (
+    <form className="ad-card ad-form" onSubmit={save}>
+      <h2>Inquiry notification emails</h2>
+      <p className="ad-hint" style={{ margin: 0 }}>One or more addresses. Quote requests will be sent to every address listed here; SMTP must be configured on the server.</p>
+      <Notice notice={notice} />
+      <Field label="Recipient email addresses"><Input area rows={4} value={text} onChange={setText} placeholder="sales@example.com" /></Field>
+      <div className="ad-bar"><button className="ad-btn">Save recipients</button></div>
+    </form>
+  );
+}
+
 export default function SettingsAdmin() {
-  return (<><h1>Settings</h1><Brand /><Password /></>);
+  return (<><h1>Settings</h1><Brand /><InquiryEmails /><Password /></>);
 }

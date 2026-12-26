@@ -13,14 +13,14 @@ export default function ProcessPage({ content }) {
     <main>
       <PageHead crumb="Process" title={pages.process.title} lead={pages.process.lead} />
       <div className="pg-split">
-        <Process steps={process} heading={false} />
+        <Process steps={process} heading={false} copy={pages.process} />
         <figure className="pg-fig pg-fig-side rvx">
           <img src={assetUrl(images.process.src)} alt={images.process.alt} loading="lazy" />
         </figure>
       </div>
       <InfoCards {...content.extra.needFromYou} variant="checks" />
       <InfoCards {...content.extra.included} dark />
-      <CtaBand motto={brand.motto} />
+      <CtaBand motto={brand.motto} title={pages.cta.title} buttonLabel={pages.shared.ctaButton} />
     </main>
   );
 }

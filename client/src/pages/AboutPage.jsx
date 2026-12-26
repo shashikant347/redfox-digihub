@@ -19,14 +19,14 @@ export default function AboutPage({ content }) {
       <section className="ab-hero about-page">
         <div className="ab-hero-copy">
           <Breadcrumb current="About" />
-          <span className="about-eyebrow"><i aria-hidden="true" /> Since 2011 <b>·</b> Noida, India</span>
+          <span className="about-eyebrow"><i aria-hidden="true" /> {pages.about.eyebrow}</span>
           <h1 className="rvx about-title">
             {about.title.split('REDFOX')[0]}<span>{about.title.includes('REDFOX') ? 'REDFOX' : ''}</span>
           </h1>
           <p className="lead rvx">{about.lead}</p>
           <div className="cta rvx">
-            <Link className="btn" to="/contact">Get quote</Link>
-            <Link className="btn ghost" to="/services">Our services</Link>
+            <Link className="btn" to="/contact">{pages.shared.getQuote}</Link>
+            <Link className="btn ghost" to="/services">{pages.shared.ourServices}</Link>
           </div>
         </div>
         <figure className="pg-fig ab-hero-fig rvx">
@@ -52,7 +52,7 @@ export default function AboutPage({ content }) {
           {about.story.map((p, i) => (<p className="ab-p rvx" key={i}>{p}</p>))}
           <blockquote className="ab-quote rvx">{about.quote}</blockquote>
           <div className="cta rvx">
-            <Link className="btn" to="/process">See how we work</Link>
+            <Link className="btn" to="/process">{pages.about.storyButton}</Link>
           </div>
         </div>
       </section>
@@ -60,9 +60,9 @@ export default function AboutPage({ content }) {
       {/* 4. What we stand for */}
       <Why
         items={why}
-        tag="What we stand for"
-        title="Four promises we keep on every project"
-        lead="No surprises. You know the plan, the timeline and the price before we start."
+        tag={pages.about.standForTag}
+        title={pages.about.standForTitle}
+        lead={pages.about.standForLead}
       />
 
       <InfoCards {...extra.mission} />
@@ -88,8 +88,8 @@ export default function AboutPage({ content }) {
 
       {/* 6. How a project runs */}
       <section className="ab-steps-sec">
-        <span className="tag">How a project runs</span>
-        <h2>From first message to results</h2>
+        <span className="tag">{pages.about.processTag}</span>
+        <h2>{pages.about.processTitle}</h2>
         <ol className="ab-steps">
           {process.map((s, i) => (
             <li className="rvx" key={s.title}>
@@ -102,9 +102,9 @@ export default function AboutPage({ content }) {
       </section>
 
       <InfoCards {...extra.industries} variant="chips" />
-      <FindUs brand={brand} />
+      <FindUs brand={brand} copy={pages.shared} />
       <Marquee words={services.map((s) => s.title)} repeat={4} className="mq about-scroll" />
-      <CtaBand motto={brand.motto} title="Tell us about your project" />
+      <CtaBand motto={brand.motto} title={pages.about.ctaTitle} buttonLabel={pages.shared.ctaButton} />
     </main>
   );
 }

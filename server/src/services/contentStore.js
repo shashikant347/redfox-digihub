@@ -1,11 +1,32 @@
 import fs from 'node:fs/promises';
 import { config } from '../config.js';
 import { Service, WorkItem, Setting } from '../models/index.js';
-import { buildPages, buildSeo } from './pageDefaults.js';
+import { buildPages, buildSeo, SEO_PAGES, DEFAULT_MEDIA, defaultPageValues, defaultSeoValue } from './pageDefaults.js';
 
 let cache = null;
+let cacheAt = 0;
+const LEGACY_BLOG = [
+  { id: 'a-memorable-brand-is-more-than-a-logo', category: 'Branding', title: 'A memorable brand is more than a logo', summary: 'The small choices that help a business look consistent, feel distinct and earn trust at every touchpoint.', body: '', date: '', image: '', published: true },
+  { id: 'what-makes-a-business-website-work-hard', category: 'Websites', title: 'What makes a business website work hard?', summary: 'A practical look at clear messaging, useful structure and the details that help visitors take the next step.', body: '', date: '', image: '', published: true },
+  { id: 'build-a-content-plan-you-can-actually-keep', category: 'Marketing', title: 'Build a content plan you can actually keep', summary: 'A simple way to turn your goals, customer questions and everyday expertise into steady content.', body: '', date: '', image: '', published: true },
+  { id: 'make-your-product-photos-feel-like-your-brand', category: 'Photography and Videography', title: 'Make your product photos feel like your brand', summary: 'How thoughtful styling and consistent visuals can make your products easier to recognise and remember.', body: '', date: '', image: '', published: true },
+  { id: 'short-form-video-that-tells-a-clear-story', category: 'Social media', title: 'Short-form video that tells a clear story', summary: 'Start with one useful idea, shape it into a simple story and make every second count.', body: '', date: '', image: '', published: true },
+  { id: 'when-is-it-time-to-refresh-your-brand', category: 'Business growth', title: 'When is it time to refresh your brand?', summary: 'A few signs that your identity or website may no longer reflect the business you have become.', body: '', date: '', image: '', published: true },
+];
+const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+function fillMissing(defaultValue, savedValue) {
+  if (savedValue === null || savedValue === undefined) return defaultValue;
+  if (Array.isArray(defaultValue)) return Array.isArray(savedValue) ? savedValue : defaultValue;
+  if (!isRecord(defaultValue) || !isRecord(savedValue)) return savedValue;
+  const out = { ...defaultValue };
+  for (const [key, value] of Object.entries(savedValue)) {
+    out[key] = Object.hasOwn(defaultValue, key) ? fillMissing(defaultValue[key], value) : value;
+  }
+  return out;
+}
 export const invalidateContent = () => {
   cache = null;
+  cacheAt = 0;
 };
 
 export function publicService(s) {
@@ -32,14 +53,9 @@ export function publicService(s) {
 
 /** Builds the same JSON shape the React site always used, now from MySQL. */
 export async function getContent() {
-  if (cache) return cache;
+  if (cache && Date.now() - cacheAt < 15000) return cache;
   const [services, work, s] = await Promise.all([Service.list(), WorkItem.list(), Setting.all()]);
-  const serviceIds = new Set(services.map((service) => service.slug));
-  const workByService = new Map();
-  for (const item of work) {
-    if (serviceIds.has(item.category) && !workByService.has(item.category)) workByService.set(item.category, item);
-  }
-  const publicWork = services.map((service) => workByService.get(service.slug)).filter(Boolean);
+  const now = Date.now();
   cache = {
     brand: s.brand || {},
     services: services.map(publicService),
@@ -48,7 +64,7 @@ export async function getContent() {
     why: s.why || [],
     process: s.process || [],
     workFilters: s.workFilters || [],
-    work: publicWork.map((w, i) => ({
+    work: work.map((w, i) => ({
       id: String(w._id),
       category: w.category,
       kind: w.kind,
@@ -56,6 +72,9 @@ export async function getContent() {
       image: w.image || '',
       tone: `t${(i % 6) + 1}`, // colour style of tiles that have no photo
     })),
+    blog: Array.isArray(s.blog) ? s.blog.filter((post) => post.published !== false) : [],
+    popups: Array.isArray(s.popups) ? s.popups.filter((popup) => popup.active === true && (!popup.startsAt || Date.parse(popup.startsAt) <= now) && (!popup.endsAt || Date.parse(popup.endsAt) > now)) : [],
+    media: s.media || DEFAULT_MEDIA,
     faq: s.faq || [],
     images: s.images || {},
     about: s.about || {},
@@ -63,13 +82,14 @@ export async function getContent() {
     pages: buildPages(s.pages),
     seo: buildSeo(s.seo),
   };
+  cacheAt = Date.now();
   return cache;
 }
 
 /** Service names accepted by the quote form (service titles + "Multiple services"). */
 export async function getServiceOptions() {
   const content = await getContent();
-  return [...content.services.map((s) => s.title), 'Multiple services'];
+  return [...content.services.map((s) => s.title), content.pages.contact.multipleServices];
 }
 
 /** First start: copy data/content.json into MySQL. Runs only once. */
@@ -86,7 +106,7 @@ export async function seedIfEmpty() {
           points: s.points,
           image: s.image,
           detail: s.detail,
-          order: firstOrder + i,
+          order: i,
         }))
       );
     }
@@ -101,6 +121,42 @@ export async function seedIfEmpty() {
     }
     await Setting.set('_seeded', true);
     console.log('Seeded MySQL from data/content.json');
+  }
+
+  // Preserve the original hard-coded articles when moving an existing database to editable Blog content.
+  await Setting.setIfMissing('blog', seed.blog ?? LEGACY_BLOG);
+  await Setting.setIfMissing('popups', []);
+  await Setting.setIfMissing('media', DEFAULT_MEDIA);
+  await Setting.setIfMissing('inquiryEmails', [config.smtp.to].filter(Boolean));
+
+  // Backfill missing seeded sections/nested defaults in older databases without replacing saved values.
+  if (!(await Setting.has('_seed_settings_v2'))) {
+    const keys = ['brand', 'faq', 'checklist', 'stats', 'why', 'process', 'workFilters', 'images', 'about', 'extra'];
+    for (const key of keys) {
+      const current = await Setting.get(key);
+      await Setting.set(key, fillMissing(seed[key] ?? null, current));
+    }
+    await Setting.set('_seed_settings_v2', true);
+    invalidateContent();
+  }
+
+  // Move page/SEO defaults out of source-only fallbacks and into MySQL once, preserving existing edits.
+  if (!(await Setting.has('_site_copy_migration_v1'))) {
+    const storedPages = (await Setting.get('pages')) || {};
+    const pages = { ...defaultPageValues(), ...storedPages };
+    const storedSeo = (await Setting.get('seo')) || {};
+    const defaultSeo = defaultSeoValue();
+    const seo = {
+      siteName: storedSeo.siteName || defaultSeo.siteName,
+      pages: Object.fromEntries(SEO_PAGES.map(({ key }) => [key, {
+        ...defaultSeo.pages[key],
+        ...(storedSeo.pages?.[key] || {}),
+      }])),
+    };
+    await Setting.set('pages', pages);
+    await Setting.set('seo', seo);
+    await Setting.set('_site_copy_migration_v1', true);
+    invalidateContent();
   }
 
   // Rename the print design service in databases already seeded from older content.
@@ -742,10 +798,3 @@ export async function seedIfEmpty() {
   }
 
 }
-
-
-
-
-
-
-

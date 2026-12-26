@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import multer from 'multer';
@@ -27,4 +28,14 @@ export const upload = multer({
 export function removeUpload(url) {
   if (typeof url !== 'string' || !url.startsWith('/uploads/')) return;
   fs.unlink(path.join(config.uploadsDir, path.basename(url)), () => {});
+}
+
+/** Confirm file bytes match the claimed image type; browser MIME headers are not trusted. */
+export async function hasValidImageSignature(filePath, mimeType) {
+  const bytes = await fsp.readFile(filePath);
+  if (mimeType === 'image/jpeg') return bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (mimeType === 'image/png') return bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  if (mimeType === 'image/gif') return ['GIF87a', 'GIF89a'].includes(bytes.subarray(0, 6).toString('ascii'));
+  if (mimeType === 'image/webp') return bytes.subarray(0, 4).toString('ascii') === 'RIFF' && bytes.subarray(8, 12).toString('ascii') === 'WEBP';
+  return false;
 }

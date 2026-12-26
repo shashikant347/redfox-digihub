@@ -26,7 +26,12 @@ export async function validateQuote(req, res, next) {
     errors.contact = 'Enter a valid email address or phone number.';
   }
 
-  const services = await getServiceOptions();
+  let services;
+  try {
+    services = await getServiceOptions();
+  } catch (err) {
+    return next(err);
+  }
   if (!services.includes(data.service)) {
     errors.service = 'Choose one of the listed services.';
   }

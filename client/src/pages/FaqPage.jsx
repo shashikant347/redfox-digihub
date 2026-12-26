@@ -17,9 +17,9 @@ export default function FaqPage({ content }) {
       <section className="faq-more">
         <h2>{pages.faq.moreTitle}</h2>
         <p className="lead">{pages.faq.moreText}</p>
-        <Link className="btn ghost" to="/contact">Contact us</Link>
+        <Link className="btn ghost" to="/contact">{pages.faq.contactButton}</Link>
       </section>
-      <Band title={pages.band.title} />
+      <Band title={pages.band.title} buttonLabel={pages.shared.bandButton} />
     </main>
   );
 }

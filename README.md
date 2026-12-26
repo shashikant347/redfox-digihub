@@ -28,14 +28,26 @@ Production needs `JWT_SECRET` (32+ chars) and HTTPS (login cookie is `Secure`). 
 ## Admin panel: /admin
 Login with email + password (bcrypt hash, httpOnly SameSite=Strict cookie, login rate limit).
 - **Services**: add / edit / delete / reorder, image upload, full detail page. Menu, footer and `/services/<slug>` update automatically.
-- **Work**: add / edit / delete / reorder, image upload.
+- **Work**: add / edit / delete / reorder, image upload. All saved work items and admin-managed categories appear on the public Work page.
+- **Blog**: add, edit, reorder, publish/unpublish or remove posts, including cover images and full article text.
+- **Pop-ups**: create offer pop-ups, choose images and links, schedule dates, and enable/disable each offer.
 - **Work categories**: "Edit categories" on the Work page (add / rename / reorder the filter buttons).
-- **FAQ**, **Settings** (phone, email, address, social links, password).
+- **FAQ**, **Settings** (phone, email, address, social links, inquiry notification recipients, password).
 - **Quotes**: search, status filter, pages of 25, internal notes, **Export CSV** (opens in Excel / Google Sheets).
 - **Page text**: headings and short texts of every page (empty box = default text).
 - **Site content**: numbers, why-us, process steps, checklist, About page (story, quote, team), info sections, page pictures.
 - **SEO**: Google title and description for every page, plus an SEO box inside each service. `/sitemap.xml` and `/robots.txt` are generated automatically.
-Uploaded images are saved in `server/uploads/` (JPG, PNG, WebP, GIF, max 5 MB).
+Uploaded images are saved in `server/uploads/` (JPG, PNG, WebP, GIF, max 5 MB; file signatures are checked).
+
+### How website content is saved
+
+- MySQL is the live source for the public website. Admin saves update MySQL immediately; the public content cache is cleared after a save.
+- On a fresh database, services, work, FAQ, contact details, site sections, and pictures are copied from `server/data/content.json` at first server start.
+- Existing databases also get a one-time backfill of missing content settings and nested defaults. Existing saved values and lists are preserved.
+- Page text and SEO defaults are also copied into the `settings` table. The `_site_copy_migration_v1` marker makes this migration run once; it fills missing defaults and keeps any values already edited in admin.
+- The original Blog samples and default video content are added only when those settings do not already exist.
+- No separate content table or manual SQL step is required: page copy, videos, Blog, and pop-ups use the existing MySQL `settings` table; services, work, admins, and quotes use their own tables.
+- Back up the MySQL database and `server/uploads/` together. Changing `content.json` after the first seed does not overwrite the live database.
 
 ## API
 Public: `GET /api/health`, `GET /api/content`, `POST /api/quotes`.

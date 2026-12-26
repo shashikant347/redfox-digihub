@@ -19,17 +19,17 @@ export default function Home({ content }) {
     <main>
       <Hero p={pages.home} />
       <Marquee words={services.map((s) => s.title)} repeat={4} />
-      <AboutIntro checklist={content.checklist} stats={content.stats} about={content.about} />
-      <Services services={services} />
+      <AboutIntro checklist={content.checklist} stats={content.stats} about={content.about} copy={pages.home} />
+      <Services services={services} copy={pages.home} />
       <Why items={content.why} {...pages.why} />
       <InfoCards {...extra.approach} />
-      <Work filters={content.workFilters} items={content.work} preview {...pages.work} />
-      <Reviews whatsapp={brand.whatsapp} />
-      <VideoShowcase channel={brand.social?.find((item) => item.id === 'youtube')?.url} social={brand.social} />
+      <Work filters={content.workFilters} items={content.work} preview {...pages.work} allButton={pages.shared.seeAllWork} />
+      <Reviews whatsapp={brand.whatsapp} copy={pages.home} />
+      <VideoShowcase channel={brand.social?.find((item) => item.id === 'youtube')?.url} social={brand.social} media={content.media} copy={pages.home} />
       <InfoCards {...extra.industries} variant="chips" />
-      <Band title={pages.band.title} />
-      <Marquee words={['Design. Build. Grow.']} repeat={8} className="mq sun rev" />
-      <CtaBand motto={brand.motto} title={pages.cta.title} />
+      <Band title={pages.band.title} buttonLabel={pages.shared.bandButton} />
+      <Marquee words={[pages.home.marqueeLine]} repeat={8} className="mq sun rev" />
+      <CtaBand motto={brand.motto} title={pages.cta.title} buttonLabel={pages.shared.ctaButton} />
     </main>
   );
 }

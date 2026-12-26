@@ -4,8 +4,8 @@ import rateLimit from 'express-rate-limit';
 import { requireAdmin, setSession, clearSession } from '../middleware/adminAuth.js';
 import { Admin, Service, WorkItem, Setting, Quote } from '../models/index.js';
 import { invalidateContent } from '../services/contentStore.js';
-import { upload, removeUpload } from '../services/uploads.js';
-import { PAGE_SCHEMA, SEO_PAGES } from '../services/pageDefaults.js';
+import { upload, removeUpload, hasValidImageSignature } from '../services/uploads.js';
+import { PAGE_SCHEMA, SEO_PAGES, DEFAULT_MEDIA } from '../services/pageDefaults.js';
 
 const router = Router();
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
@@ -134,10 +134,14 @@ router.get(
 );
 
 // ---------- image upload ----------
-router.post('/upload', upload.single('image'), (req, res) => {
+router.post('/upload', upload.single('image'), wrap(async (req, res) => {
   if (!req.file) return fail(res, 400, 'Choose an image file.');
+  if (!(await hasValidImageSignature(req.file.path, req.file.mimetype))) {
+    removeUpload(`/uploads/${req.file.filename}`);
+    return fail(res, 400, 'The image file contents do not match the selected image type.');
+  }
   res.status(201).json({ ok: true, url: `/uploads/${req.file.filename}` });
-});
+}));
 
 // ---------- services ----------
 router.get('/services', wrap(async (_req, res) => {
@@ -295,6 +299,7 @@ router.put('/brand', wrap(async (req, res) => {
     ...old,
     name: str(b.name, 60) || old.name,
     tagline: str(b.tagline, 100),
+    motto: str(b.motto, 60),
     website: str(b.website, 100),
     email,
     phone,
@@ -307,6 +312,92 @@ router.put('/brand', wrap(async (req, res) => {
   await Setting.set('brand', brand);
   invalidateContent();
   res.json({ ok: true, brand });
+}));
+
+// ---------- blog and promotional pop-ups ----------
+const cleanBlogPosts = (items) => {
+  if (!Array.isArray(items)) return { error: 'Posts must be a list.' };
+  if (items.length > 50) return { error: 'You can manage up to 50 blog posts.' };
+  const used = new Set();
+  const posts = [];
+  for (const [i, p] of items.entries()) {
+    const title = str(p?.title, 140);
+    if (!title) return { error: `Post ${i + 1}: enter a title.` };
+    const id = slugify(p?.id || title, 'post').slice(0, 80);
+    if (used.has(id)) return { error: `Post address "${id}" is used more than once.` };
+    used.add(id);
+    const date = str(p?.date, 30);
+    if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`)) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date)) {
+      return { error: `Post "${title}": enter a valid publication date.` };
+    }
+    posts.push({
+      id, title, category: str(p?.category, 60), summary: str(p?.summary, 500),
+      body: str(p?.body, 4000), date, image: imageUrl(p?.image),
+      published: p?.published !== false,
+    });
+  }
+  return { posts };
+};
+
+router.get('/blog', wrap(async (_req, res) => res.json({ ok: true, items: await getSetting('blog', []) })));
+router.put('/blog', wrap(async (req, res) => {
+  const result = cleanBlogPosts(req.body?.items);
+  if (result.error) return fail(res, 400, result.error);
+  await saveSetting('blog', result.posts);
+  res.json({ ok: true, items: result.posts });
+}));
+
+const cleanPopups = (items) => {
+  if (!Array.isArray(items)) return { error: 'Pop-ups must be a list.' };
+  if (items.length > 20) return { error: 'You can manage up to 20 pop-ups.' };
+  const used = new Set();
+  const popups = [];
+  for (const [i, p] of items.entries()) {
+    const title = str(p?.title, 120);
+    if (!title) return { error: `Pop-up ${i + 1}: enter a title.` };
+    const id = slugify(p?.id || title, 'popup').slice(0, 80);
+    if (used.has(id)) return { error: `Pop-up address "${id}" is used more than once.` };
+    used.add(id);
+    const buttonUrl = str(p?.buttonUrl, 500);
+    if (buttonUrl && !(/^\/(?!\/)[\w\-/?.#=&%]*$/.test(buttonUrl) || /^https:\/\/[^\s]+$/i.test(buttonUrl))) {
+      return { error: `Pop-up "${title}": use an internal path or an HTTPS link for the button.` };
+    }
+    const startsAt = str(p?.startsAt, 40);
+    const endsAt = str(p?.endsAt, 40);
+    if ((startsAt && Number.isNaN(Date.parse(startsAt))) || (endsAt && Number.isNaN(Date.parse(endsAt)))) {
+      return { error: `Pop-up "${title}": enter valid start and end dates.` };
+    }
+    if (startsAt && endsAt && Date.parse(endsAt) <= Date.parse(startsAt)) {
+      return { error: `Pop-up "${title}": end date must be after the start date.` };
+    }
+    popups.push({ id, title, body: str(p?.body, 2000), image: imageUrl(p?.image), buttonText: str(p?.buttonText, 60), buttonUrl, startsAt, endsAt, active: p?.active === true });
+  }
+  return { popups };
+};
+
+router.get('/popups', wrap(async (_req, res) => res.json({ ok: true, items: await getSetting('popups', []) })));
+router.put('/popups', wrap(async (req, res) => {
+  const result = cleanPopups(req.body?.items);
+  if (result.error) return fail(res, 400, result.error);
+  await saveSetting('popups', result.popups);
+  res.json({ ok: true, items: result.popups });
+}));
+
+// ---------- customer inquiry notification recipients ----------
+const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+router.get('/inquiry-emails', wrap(async (_req, res) => {
+  const configured = await getSetting('inquiryEmails', null);
+  res.json({ ok: true, emails: Array.isArray(configured) ? configured : [config.smtp.to].filter(Boolean) });
+}));
+router.put('/inquiry-emails', wrap(async (req, res) => {
+  const raw = req.body?.emails;
+  if (!Array.isArray(raw)) return fail(res, 400, 'Enter inquiry email addresses as a list.');
+  const emails = [...new Set(raw.map((v) => str(v, 200).toLowerCase()).filter(Boolean))];
+  if (!emails.length || emails.length > 10 || emails.some((email) => !isEmail(email))) {
+    return fail(res, 400, 'Enter 1 to 10 valid email addresses.');
+  }
+  await Setting.set('inquiryEmails', emails);
+  res.json({ ok: true, emails });
 }));
 
 // ---------- quotes (leads) ----------
@@ -407,6 +498,19 @@ router.put('/seo', wrap(async (req, res) => {
 // ---------- site content: stats, why, process, checklist, about, extra sections, page images ----------
 const EXTRA_KINDS = { mission: 'pairs', values: 'pairs', industries: 'strings', included: 'pairs', approach: 'pairs', needFromYou: 'strings', afterSend: 'pairs' };
 const IMAGE_KEYS = ['aboutHero', 'aboutStory', 'process', 'contact'];
+const cleanMedia = (b) => {
+  const videoId = str(b?.featuredVideoId, 20);
+  if (!/^[\w-]{6,20}$/.test(videoId)) return { error: 'Enter a valid YouTube ID for the featured video.' };
+  const cards = Array.isArray(b?.videoCards) ? b.videoCards.slice(0, 8).map((v) => ({ title: str(v?.title, 100), kind: str(v?.kind, 80) })).filter((v) => v.title && v.kind) : [];
+  if (cards.length !== (Array.isArray(b?.videoCards) ? b.videoCards.length : 0)) return { error: 'Every video card needs a title and category.' };
+  const shorts = Array.isArray(b?.shorts) ? b.shorts.slice(0, 8).map((v) => ({
+    id: str(v?.id, 20), title: str(v?.title, 100), platform: str(v?.platform, 60), socialId: str(v?.socialId, 30),
+  })) : [];
+  if (shorts.length !== (Array.isArray(b?.shorts) ? b.shorts.length : 0) || shorts.some((v) => !/^[\w-]{6,20}$/.test(v.id) || !v.title || !v.platform || !['facebook', 'instagram', 'youtube'].includes(v.socialId))) {
+    return { error: 'Every short needs a valid YouTube ID, title, platform and Facebook, Instagram or YouTube link.' };
+  }
+  return { value: { featuredVideoId: videoId, videoCards: cards, shorts } };
+};
 
 const SECTIONS = {
   stats: (b) => (Array.isArray(b) ? b : []).map((x) => ({ value: str(x?.value, 20), label: str(x?.label, 80) })).filter((x) => x.label && x.value).slice(0, 8),
@@ -436,15 +540,20 @@ const SECTIONS = {
 
 router.get('/content/:section', wrap(async (req, res) => {
   const { section } = req.params;
-  if (!SECTIONS[section] && section !== 'images') return fail(res, 404, 'Unknown section.');
-  res.json({ ok: true, value: await getSetting(section, section === 'about' || section === 'extra' || section === 'images' ? {} : []) });
+  if (!SECTIONS[section] && !['images', 'media'].includes(section)) return fail(res, 404, 'Unknown section.');
+  const fallback = section === 'media' ? DEFAULT_MEDIA : section === 'about' || section === 'extra' || section === 'images' ? {} : [];
+  res.json({ ok: true, value: await getSetting(section, fallback) });
 }));
 
 router.put('/content/:section', wrap(async (req, res) => {
   const { section } = req.params;
   const body = req.body?.value;
   let value;
-  if (section === 'images') {
+  if (section === 'media') {
+    const result = cleanMedia(body);
+    if (result.error) return fail(res, 400, result.error);
+    value = result.value;
+  } else if (section === 'images') {
     const old = await getSetting('images', {});
     value = {};
     for (const k of IMAGE_KEYS) {

@@ -41,6 +41,12 @@ Routes are declared in client\src\admin\AdminApp.jsx.
   Status values are new, contacted, won, and closed.
 - Settings: edit online/contact details and social links; change the current
   Admin's password.
+- Blog: add, edit, reorder, publish/unpublish and remove posts; set text, date
+  and cover image.
+- Pop-ups: create and schedule service offers, control their links and images,
+  and activate/deactivate them.
+- Settings: manage one to ten validated email recipients for quote notifications.
+- Site content: edit video IDs/cards, page copy, SEO and section pictures.
 
 3. DYNAMIC WEBSITE DATA
 
@@ -60,28 +66,24 @@ Data editable in the current Admin UI:
 - Work: title, category, label, image and ordering.
 - FAQ question-and-answer list.
 - Brand/contact: online name, tagline, website, email, phone, WhatsApp URL,
-  address, map URL and social links.
+  motto, address, map URL and social links; inquiry notification recipients are
+  saved separately so they can include more than one address.
 - Quotes submitted by visitors: contact details, service, project details,
   creation date, status and internal notes. The current UI does not expose
   internal notes or the backend CSV-export feature.
 - Admin login credentials; password is changeable in Settings.
 - Service/work images can be uploaded to the server's uploads directory.
+- Blog posts and pop-ups are stored as JSON in MySQL's settings table. Home
+  video content, shared site copy and site section content use the same table.
+- Page text and SEO defaults are persisted by the one-time
+  `_site_copy_migration_v1` startup migration. Existing edited values win over
+  defaults, and future admin saves update the MySQL settings directly.
 
-Data supported by the backend but not currently exposed as an Admin screen:
-- Page copy under the "pages" Setting: home banner text, page titles/leads,
-  section headings, CTA and inner-page banner text. Defaults are in
-  server\src\services\pageDefaults.js.
-- SEO Setting: site name and title/description for Home, About, Services, Work,
-  Process, FAQ and Contact. Service records also contain seoTitle and
-  seoDescription fields. SEO is applied to page metadata and sitemap output.
-- Other site content Settings: checklist, stats, why, process, about, extra,
-  and images. "extra" includes mission, values, industries, included, approach,
-  needFromYou and afterSend. Page-image keys are aboutHero, aboutStory, process
-  and contact.
-- Work category labels/keys can be changed through a protected backend
-  endpoint, but there is no category editor in the current Admin UI.
-- Quote CSV export and page/SEO/content editing endpoints exist in the backend,
-  but the current Admin frontend has no screens wired to those endpoints.
+Other content that remains code-defined is page layout, CSS, animation, icons,
+decorative brand artwork and form behavior. Editable text, records and images
+are backed by MySQL. For a fresh database, content.json supplies the initial
+service, work, brand and site-section values; changing content.json later does
+not overwrite the live data.
 
 4. WHAT IS MOSTLY STATIC / CODE-DEFINED
 

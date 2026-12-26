@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { assetUrl } from '../api/config.js';
 
-export default function ServiceCard({ service, index, compact = false }) {
+export default function ServiceCard({ service, index, compact = false, copy = {} }) {
   const s = service;
   return (
     <article className="svc-card rvx">
@@ -18,8 +18,8 @@ export default function ServiceCard({ service, index, compact = false }) {
           </ul>
         )}
         <div className="svc-card-cta">
-          <Link className="svc-more" to={`/services/${s.id}`}>Learn more <span aria-hidden="true">→</span></Link>
-          {!compact && <Link className="btn ghost" to={`/contact?service=${encodeURIComponent(s.title)}`}>Get quote</Link>}
+          <Link className="svc-more" to={`/services/${s.id}`}>{copy.serviceLearnMore} <span aria-hidden="true">→</span></Link>
+          {!compact && <Link className="btn ghost" to={`/contact?service=${encodeURIComponent(s.title)}`}>{copy.getQuote}</Link>}
         </div>
       </div>
     </article>

@@ -11,9 +11,9 @@ export default function WorkPage({ content }) {
   return (
     <main>
       <PageHead crumb="Work" title={pages.work.pageTitle} lead={pages.work.lead} />
-      <Work filters={content.workFilters} items={content.work} heading={false} />
+      <Work filters={content.workFilters} items={content.work} heading={false} note={pages.work.note} allButton={pages.shared.seeAllWork} />
       <InfoCards {...content.extra.approach} />
-      <Band title={pages.band.title} />
+      <Band title={pages.band.title} buttonLabel={pages.shared.bandButton} />
     </main>
   );
 }

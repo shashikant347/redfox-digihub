@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import useTimelineProgress from '../hooks/useTimelineProgress.js';
 
-export default function Process({ steps, heading = true }) {
+export default function Process({ steps, heading = true, copy = {} }) {
   const ref = useRef(null);
   useTimelineProgress(ref, true);
 
@@ -9,8 +9,8 @@ export default function Process({ steps, heading = true }) {
     <section id="process">
       {heading && (
         <>
-          <h2>How we work</h2>
-          <p className="lead">Six steps from first message to results.</p>
+          <h2>{copy.stepsTitle}</h2>
+          <p className="lead">{copy.stepsLead}</p>
         </>
       )}
       <div className="tl" ref={ref}>

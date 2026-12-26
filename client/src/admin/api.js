@@ -59,4 +59,10 @@ export const api = {
   saveSeo: (value) => request('/seo', { method: 'PUT', body: value }),
   getContent: (section) => request(`/content/${section}`),
   saveContent: (section, value) => request(`/content/${section}`, { method: 'PUT', body: { value } }),
+  getBlog: () => request('/blog'),
+  saveBlog: (items) => request('/blog', { method: 'PUT', body: { items } }),
+  getPopups: () => request('/popups'),
+  savePopups: (items) => request('/popups', { method: 'PUT', body: { items } }),
+  getInquiryEmails: () => request('/inquiry-emails'),
+  saveInquiryEmails: (emails) => request('/inquiry-emails', { method: 'PUT', body: { emails } }),
 };

@@ -10,9 +10,9 @@ export default function ContactPage({ content }) {
   return (
     <main>
       <PageHead crumb="Contact" title={pages.contact.title} lead={pages.contact.lead} />
-      <Quote brand={brand} services={services} image={images.contact} />
+      <Quote brand={brand} services={services} image={images.contact} copy={{ ...pages.contact, ...pages.shared }} />
       <InfoCards {...extra.afterSend} />
-      <FindUs brand={brand} cta={false} />
+      <FindUs brand={brand} cta={false} copy={pages.shared} />
     </main>
   );
 }

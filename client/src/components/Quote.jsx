@@ -12,8 +12,8 @@ const highlightOnline = (value) => {
   return <>{text.slice(0, index)}<span className="qt-online-mark">{text.slice(index, index + 6)}</span>{text.slice(index + 6)}</>;
 };
 
-export default function Quote({ brand, services, image }) {
-  const options = [...services.map((s) => s.title), 'Multiple services'];
+export default function Quote({ brand, services, image, copy = {} }) {
+  const options = [...services.map((s) => s.title), copy.multipleServices];
   const [params] = useSearchParams();
   const wanted = params.get('service');
   const first = options.includes(wanted) ? wanted : options[0];
@@ -61,31 +61,31 @@ export default function Quote({ brand, services, image }) {
       <div className="qt">
         <div className="qt-card rvx">
           {image && <img className="qt-card-art" src={assetUrl(image.src)} alt="" loading="lazy" />}
-          <span className="tag">Get a quote</span>
-          <h2>Tell us about your project</h2>
-          <p className="lead">Fill in the form and we reply with a plan, timeline and quote.</p>
+          <span className="tag">{copy.formTag}</span>
+          <h2>{copy.formTitle}</h2>
+          <p className="lead">{copy.formLead}</p>
           <form id="qf" onSubmit={onSubmit} noValidate>
             <div className="qt-row">
               <label className="qt-field">
-                <span>Your name</span>
+                <span>{copy.nameLabel}</span>
                 <div className="qt-input">
                   <Icon d={I.user} />
-                  <input name="n" placeholder="e.g. Rahul Kumar" value={form.name} onChange={set('name')} required autoComplete="name" aria-invalid={!!fieldErrors.name} />
+                  <input name="n" placeholder={copy.namePlaceholder} value={form.name} onChange={set('name')} required autoComplete="name" aria-invalid={!!fieldErrors.name} />
                 </div>
                 {fieldErrors.name && <span className="field-error">{fieldErrors.name}</span>}
               </label>
               <label className="qt-field">
-                <span>Phone or email</span>
+                <span>{copy.contactLabel}</span>
                 <div className="qt-input">
                   <Icon d={I.phone} />
-                  <input name="c" placeholder="How can we reach you?" value={form.contact} onChange={set('contact')} required autoComplete="email" aria-invalid={!!fieldErrors.contact} />
+                  <input name="c" placeholder={copy.contactPlaceholder} value={form.contact} onChange={set('contact')} required autoComplete="email" aria-invalid={!!fieldErrors.contact} />
                 </div>
                 {fieldErrors.contact && <span className="field-error">{fieldErrors.contact}</span>}
               </label>
             </div>
 
             <fieldset className="qt-services">
-              <legend>What do you need?</legend>
+              <legend>{copy.serviceLabel}</legend>
               <div className="qt-chips">
                 {options.map((o) => (
                   <label className={form.service === o ? 'on' : undefined} key={o}>
@@ -98,15 +98,15 @@ export default function Quote({ brand, services, image }) {
             </fieldset>
 
             <label className="qt-field">
-              <span>Project details <em>{form.details.length}/2000</em></span>
-              <textarea name="d" rows="5" placeholder="Tell us about your business, goals, budget and timeline." value={form.details} onChange={set('details')} maxLength={2000} />
+              <span>{copy.detailsLabel} <em>{form.details.length}/2000</em></span>
+              <textarea name="d" rows="5" placeholder={copy.detailsPlaceholder} value={form.details} onChange={set('details')} maxLength={2000} />
               {fieldErrors.details && <span className="field-error">{fieldErrors.details}</span>}
             </label>
 
             <div className="hp" aria-hidden="true">
               <label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} /></label>
             </div>
-            <button className="btn qt-send" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send quote request'}</button>
+            <button className="btn qt-send" type="submit" disabled={sending}>{sending ? copy.sendingButton : copy.submitButton}</button>
             {(status.type === 'ok' || status.type === 'err') && (
               <p className={`form-status ${status.type}`} role="status">{status.message}</p>
             )}
@@ -115,27 +115,27 @@ export default function Quote({ brand, services, image }) {
 
         <aside className="qt-side">
           <div className="qt-info rvx">
-            <h3>Contact</h3>
+            <h3>{copy.infoTitle}</h3>
             <a className="qt-row-link" href={`https://${brand.website.replace('https://', '').replace('http://', '')}`} target="_blank" rel="noopener noreferrer">
               <span className="qt-ico"><Icon d={I.globe} /></span>
-              <span><small>Website</small>{highlightOnline(brand.website)}</span>
+              <span><small>{copy.websiteLabel}</small>{highlightOnline(brand.website)}</span>
             </a>
             <a className="qt-row-link" href={brand.phoneHref}>
               <span className="qt-ico"><Icon d={I.phone} /></span>
-              <span><small>Call us</small>{brand.phone}</span>
+              <span><small>{copy.phoneLabel}</small>{brand.phone}</span>
             </a>
             <a className="qt-row-link" href={`mailto:${brand.email}`}>
               <span className="qt-ico"><Icon d={I.mail} /></span>
-              <span><small>Email</small>{highlightOnline(brand.email)}</span>
+              <span><small>{copy.emailLabel}</small>{highlightOnline(brand.email)}</span>
             </a>
             <a className="qt-row-link" href={brand.mapUrl} target="_blank" rel="noopener noreferrer">
               <span className="qt-ico"><Icon d={I.pin} /></span>
-              <span><small>Office Address</small>{brand.address}</span>
+              <span><small>{copy.officeAddress}</small>{brand.address}</span>
             </a>
             <a className="btn qt-wa" href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
               <Icon d={I.wa} /> Chat on WhatsApp
             </a>
-            <h3 className="qt-sub">Connect with us</h3>
+            <h3 className="qt-sub">{copy.connectTitle}</h3>
             <SocialLinks social={brand.social} showHandle className="social-tiles" />
           </div>
         </aside>

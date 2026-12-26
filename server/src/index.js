@@ -37,8 +37,8 @@ app.use(cookieParser());
 
 // ---- API ----
 app.get('/api/health', (_req, res) => res.json({ ok: true, uptime: process.uptime() }));
-// Admin API has its own, larger JSON limit (service pages have lots of text). Mounted before the 20kb parser.
-app.use('/api/admin', express.json({ limit: '300kb' }), (_req, res, next) => {
+// Admin API has its own JSON limit for saved long-form blog content. Mounted before the 20kb public parser.
+app.use('/api/admin', express.json({ limit: '1mb' }), (_req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 }, adminRouter);

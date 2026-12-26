@@ -19,12 +19,12 @@ export default function ServicesPage({ content }) {
       <PageHead crumb="Services" title={pages.services.title} lead={pages.services.lead} />
       <section className="svc-grid-sec">
         <div className="svc-grid">
-          {services.map((s, i) => (<ServiceCard key={s.id} service={s} index={i} />))}
+          {services.map((s, i) => (<ServiceCard key={s.id} service={s} index={i} copy={pages.shared} />))}
         </div>
       </section>
       <InfoCards {...extra.included} dark />
       <InfoCards {...extra.industries} variant="chips" />
-      <CtaBand motto={brand.motto} />
+      <CtaBand motto={brand.motto} title={pages.cta.title} buttonLabel={pages.shared.ctaButton} />
     </main>
   );
 }

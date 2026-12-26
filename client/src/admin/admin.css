@@ -56,3 +56,4 @@
 .ad-filters{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}.ad-filters input{flex:1;min-width:200px;width:auto}
 .ad-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 18px;font-size:14px}
 .ad-notes{display:flex;flex-direction:column;gap:6px;max-width:560px}.ad-notes textarea{width:100%}
+.ad-check{display:flex;align-items:center;gap:8px;font-weight:600}.ad-check input{width:auto!important}

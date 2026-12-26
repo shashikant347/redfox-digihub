@@ -12,6 +12,8 @@ import SettingsAdmin from './pages/Settings.jsx';
 import PageText from './pages/PageText.jsx';
 import SiteContent from './pages/SiteContent.jsx';
 import SeoAdmin from './pages/Seo.jsx';
+import BlogAdmin from './pages/Blog.jsx';
+import PopupsAdmin from './pages/Popups.jsx';
 
 export default function AdminApp() {
   const [admin, setAdmin] = useState(undefined); // undefined = checking, null = logged out
@@ -45,6 +47,8 @@ export default function AdminApp() {
           <NavLink to="/admin/page-text">Page text</NavLink>
           <NavLink to="/admin/content">Site content</NavLink>
           <NavLink to="/admin/seo">SEO</NavLink>
+          <NavLink to="/admin/blog">Blog</NavLink>
+          <NavLink to="/admin/popups">Pop-ups</NavLink>
           <NavLink to="/admin/quotes">Quotes</NavLink>
           <NavLink to="/admin/settings">Settings</NavLink>
         </nav>
@@ -65,6 +69,8 @@ export default function AdminApp() {
           <Route path="/admin/page-text" element={<PageText />} />
           <Route path="/admin/content" element={<SiteContent />} />
           <Route path="/admin/seo" element={<SeoAdmin />} />
+          <Route path="/admin/blog" element={<BlogAdmin />} />
+          <Route path="/admin/popups" element={<PopupsAdmin />} />
           <Route path="/admin/quotes" element={<QuotesAdmin />} />
           <Route path="/admin/settings" element={<SettingsAdmin />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />

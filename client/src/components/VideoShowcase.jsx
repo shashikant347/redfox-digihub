@@ -1,28 +1,21 @@
-const videos = [
-  { number: '01', title: 'Ideas in motion', kind: 'Brand stories' },
-  { number: '02', title: 'Made for the feed', kind: 'Reels & shorts' },
-  { number: '03', title: 'Built to grow', kind: 'Our services' },
-];
-const shorts = [
-  { id: 'ZukQDeW0tjg', title: 'Red Fox Short 01', platform: 'Facebook', socialId: 'facebook' },
-  { id: 'Q4yfAqX8LEk', title: 'Red Fox Short 02', platform: 'Instagram', socialId: 'instagram' },
-  { id: 'ZiQBTgi8Ivc', title: 'Red Fox Short 03', platform: 'YouTube Shorts', socialId: 'youtube' },
-];
-
-export default function VideoShowcase({ channel = 'https://www.youtube.com/@redfoxonline', social = [] }) {
+export default function VideoShowcase({ channel = 'https://www.youtube.com/@redfoxonline', social = [], media = {}, copy = {} }) {
   const channelUrl = channel || 'https://www.youtube.com/@redfoxonline';
   const handle = channelUrl.match(/@([^/?]+)/)?.[1] || 'redfoxonline';
-  const featuredVideoId = 'h4V5lRwVksc';
+  const featuredVideoId = media.featuredVideoId || 'h4V5lRwVksc';
+  const videos = media.videoCards || [];
+  const shorts = media.shorts || [];
+  const videoHeading = String(copy.videoTitle || '').split(/\r?\n/);
+  const shortsHeading = String(copy.shortsTitle || '').split(/\r?\n/);
   const socialUrls = Object.fromEntries(social.map((item) => [item.id, item.url]));
 
   return (
     <section className="video-showcase" aria-labelledby="video-showcase-title">
       <div className="video-showcase-head">
         <div>
-          <span className="video-kicker"><i /> Red Fox on screen</span>
-          <h2 id="video-showcase-title">Good work<br /><span>looks better</span> in motion.</h2>
+          <span className="video-kicker"><i /> {copy.videoTag}</span>
+          <h2 id="video-showcase-title">{videoHeading[0]}{videoHeading.length > 1 && <><br /><span>{videoHeading.slice(1).join(' ')}</span></>}</h2>
         </div>
-        <p>Meet the people, ideas and services behind the work. Watch our latest videos and quick hits from the studio.</p>
+        <p>{copy.videoLead}</p>
       </div>
 
       <div className="video-showcase-grid">
@@ -37,13 +30,13 @@ export default function VideoShowcase({ channel = 'https://www.youtube.com/@redf
               allowFullScreen
             />
           </div>
-          <a className="video-feature-foot" href={`${channelUrl.replace(/\/$/, '')}/videos`} target="_blank" rel="noopener noreferrer"><span>See all videos on YouTube</span><span aria-hidden="true">↗</span></a>
+          <a className="video-feature-foot" href={`${channelUrl.replace(/\/$/, '')}/videos`} target="_blank" rel="noopener noreferrer"><span>{copy.videoChannelButton}</span><span aria-hidden="true">↗</span></a>
         </div>
 
         <div className="video-side">
-          {videos.map((video) => (
-            <a className="video-link-card" key={video.number} href={channelUrl} target="_blank" rel="noopener noreferrer">
-              <span className="video-card-no">{video.number}</span>
+          {videos.map((video, index) => (
+            <a className="video-link-card" key={`${video.title}-${video.kind}`} href={channelUrl} target="_blank" rel="noopener noreferrer">
+              <span className="video-card-no">{String(index + 1).padStart(2, '0')}</span>
               <span className="video-card-copy"><small>{video.kind}</small><b>{video.title}</b></span>
               <span className="video-card-arrow" aria-hidden="true">↗</span>
             </a>
@@ -58,10 +51,10 @@ export default function VideoShowcase({ channel = 'https://www.youtube.com/@redf
 
       <div className="shorts-highlight">
         <div className="shorts-copy">
-          <span className="video-kicker"><i /> Facebook / Instagram / YouTube Shorts / LinkedIn</span>
-          <h3>Big ideas.<br /><span>Short stories.</span></h3>
-          <p>Quick creative inspiration and Red Fox moments, made for the scroll.</p>
-          <a href={`${channelUrl.replace(/\/$/, '')}/shorts`} target="_blank" rel="noopener noreferrer">Explore more Shorts <span aria-hidden="true">&#8599;</span></a>
+          <span className="video-kicker"><i /> {copy.shortsTag}</span>
+          <h3>{shortsHeading[0]}{shortsHeading.length > 1 && <><br /><span>{shortsHeading.slice(1).join(' ')}</span></>}</h3>
+          <p>{copy.shortsLead}</p>
+          <a href={`${channelUrl.replace(/\/$/, '')}/shorts`} target="_blank" rel="noopener noreferrer">{copy.shortsButton} <span aria-hidden="true">&#8599;</span></a>
         </div>
         <div className="shorts-players">
           {shorts.map((short) => (
@@ -79,7 +72,7 @@ export default function VideoShowcase({ channel = 'https://www.youtube.com/@redf
           ))}
           <a className="shorts-player shorts-linkedin-card" href={socialUrls.linkedin || '#'} target="_blank" rel="noopener noreferrer" aria-label="Visit Red Fox on LinkedIn">
             <span className="shorts-linkedin-mark" aria-hidden="true">in</span>
-            <span className="shorts-linkedin-copy"><small>Connect with us</small><b>Red Fox on LinkedIn</b><span>Studio updates, ideas and news.</span></span>
+            <span className="shorts-linkedin-copy"><small>Connect with us</small><b>{copy.linkedinTitle}</b><span>{copy.linkedinText}</span></span>
             <span className="shorts-linkedin-action">Visit profile <b aria-hidden="true">&#8599;</b></span>
           </a>
         </div>

@@ -13,6 +13,7 @@ import Footer from './components/Footer.jsx';
 import ScrollUi from './components/ScrollUi.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import WhatsAppFloat from './components/WhatsAppFloat.jsx';
+import OfferPopup from './components/OfferPopup.jsx';
 
 import Home from './pages/Home.jsx';
 import AboutPage from './pages/AboutPage.jsx';
@@ -64,8 +65,8 @@ export default function App() {
       <div className="spot" aria-hidden="true" />
       <div className="cursor-ring" aria-hidden="true" />
       <ScrollToTop />
-      <Header brand={brand} services={services} scrolled={scrolled} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
-      <Drawer services={services} open={menuOpen} onClose={closeMenu} />
+      <Header brand={brand} services={services} scrolled={scrolled} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} copy={content.pages.shared} />
+      <Drawer services={services} open={menuOpen} onClose={closeMenu} copy={content.pages.shared} />
       <Routes>
         <Route path="/" element={<Home content={content} />} />
         <Route path="/about" element={<AboutPage content={content} />} />
@@ -76,11 +77,12 @@ export default function App() {
         <Route path="/faq" element={<FaqPage content={content} />} />
         <Route path="/contact" element={<ContactPage content={content} />} />
         <Route path="/blog" element={<BlogPage content={content} />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFound copy={content.pages.notFound} />} />
       </Routes>
-      <Footer brand={brand} services={services} />
+      <Footer brand={brand} services={services} copy={{ ...content.pages.footer, ...content.pages.shared }} />
       <ScrollUi progress={progress} showUp={showUp} />
       <WhatsAppFloat href={brand.whatsapp} />
+      <OfferPopup items={content.popups} />
     </>
   );
 }

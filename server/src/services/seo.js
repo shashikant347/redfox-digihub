@@ -1,6 +1,6 @@
 // Puts the right <title> and description into index.html for every URL,
 // so Google, WhatsApp and Facebook previews see them without running JavaScript.
-const KEYS = { '/': 'home', '/about': 'about', '/services': 'services', '/work': 'work', '/process': 'process', '/faq': 'faq', '/contact': 'contact' };
+const KEYS = { '/': 'home', '/about': 'about', '/services': 'services', '/work': 'work', '/blog': 'blog', '/process': 'process', '/faq': 'faq', '/contact': 'contact' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -42,7 +42,7 @@ export function renderIndex(html, meta, { url, noindex = false } = {}) {
 }
 
 export function buildSitemap(content, base) {
-  const urls = ['/', '/about', '/services', '/work', '/process', '/faq', '/contact', ...content.services.map((s) => `/services/${encodeURIComponent(s.id)}`)];
+  const urls = ['/', '/about', '/services', '/work', '/blog', '/process', '/faq', '/contact', ...content.services.map((s) => `/services/${encodeURIComponent(s.id)}`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map((u) => `  <url><loc>${esc(base + u)}</loc></url>`)
     .join('\n')}\n</urlset>\n`;

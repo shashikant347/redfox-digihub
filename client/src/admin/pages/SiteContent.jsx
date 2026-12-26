@@ -170,6 +170,35 @@ function Images() {
   );
 }
 
+function Media() {
+  const s = useSection('media', { featuredVideoId: '', videoCards: [], shorts: [] });
+  return (
+    <Card title="Home video content" hint="YouTube IDs and card text shown in the home page video sections. Short IDs are checked on save." s={s}>
+      {s.v && <>
+        <Field label="Featured YouTube video ID" hint="The ID is the part after /watch?v= in a YouTube URL.">
+          <Input value={s.v.featuredVideoId} onChange={(v) => s.setV({ ...s.v, featuredVideoId: v })} maxLength={20} required />
+        </Field>
+        <Field label="Video cards">
+          <ListEditor items={s.v.videoCards} onChange={(videoCards) => s.setV({ ...s.v, videoCards })} blank={() => ({ title: '', kind: '' })} addLabel="Add video card" render={(v, set) => <>
+            <Input value={v.title} onChange={(title) => set({ ...v, title })} placeholder="Card title" maxLength={100} />
+            <Input value={v.kind} onChange={(kind) => set({ ...v, kind })} placeholder="Category" maxLength={80} />
+          </>} />
+        </Field>
+        <Field label="Short videos">
+          <ListEditor items={s.v.shorts} onChange={(shorts) => s.setV({ ...s.v, shorts })} blank={() => ({ id: '', title: '', platform: '', socialId: 'youtube' })} addLabel="Add short video" render={(v, set) => <>
+            <Input value={v.id} onChange={(id) => set({ ...v, id })} placeholder="YouTube video ID" maxLength={20} />
+            <Input value={v.title} onChange={(title) => set({ ...v, title })} placeholder="Accessible video title" maxLength={100} />
+            <Input value={v.platform} onChange={(platform) => set({ ...v, platform })} placeholder="Platform label" maxLength={60} />
+            <select value={v.socialId} onChange={(e) => set({ ...v, socialId: e.target.value })}>
+              <option value="facebook">Facebook profile link</option><option value="instagram">Instagram profile link</option><option value="youtube">YouTube Shorts link</option>
+            </select>
+          </>} />
+        </Field>
+      </>}
+    </Card>
+  );
+}
+
 const TABS = [
   ['stats', 'Numbers', Stats],
   ['why', 'Why us', Why],
@@ -178,6 +207,7 @@ const TABS = [
   ['about', 'About', About],
   ['extra', 'Info sections', Extra],
   ['images', 'Pictures', Images],
+  ['media', 'Video content', Media],
 ];
 
 export default function SiteContent() {
