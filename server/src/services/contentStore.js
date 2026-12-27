@@ -724,6 +724,23 @@ export async function seedIfEmpty() {
     await Setting.set("_office_address_noida_v1", true);
     invalidateContent();
   }
+  if (!(await Setting.has('_office_addresses_dual_v1'))) {
+    const brand = (await Setting.get('brand')) || {};
+    const mainAddress = 'Rajendra Nagar, Patna, Bihar, India';
+    const branchAddress = 'M50, Sector 66, Noida, Uttar Pradesh, India';
+    await Setting.set('brand', {
+      ...brand,
+      address: mainAddress,
+      branchAddress,
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rajendra+Nagar%2C+Patna%2C+Bihar%2C+India',
+    });
+    const faq = (await Setting.get('faq')) || [];
+    await Setting.set('faq', faq.map((item) => typeof item.a === 'string' && item.a.includes('M50, Sector 66, Noida, Uttar Pradesh')
+      ? { ...item, a: 'Our main office is at Rajendra Nagar, Patna, Bihar, and our branch office is at M50, Sector 66, Noida, Uttar Pradesh. You can visit us, call us, or send your brief online through the quote form.' }
+      : item));
+    await Setting.set('_office_addresses_dual_v1', true);
+    invalidateContent();
+  }
   if (!(await Setting.has('_service_cover_svgs_v1'))) {
     const imageBySlug = new Map([
       ['brand-naming-logo', '/images/service-cover-01-brand-naming-logo.svg'],

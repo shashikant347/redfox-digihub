@@ -130,8 +130,12 @@ export default function Quote({ brand, services, image, copy = {} }) {
             </a>
             <a className="qt-row-link" href={brand.mapUrl} target="_blank" rel="noopener noreferrer">
               <span className="qt-ico"><Icon d={I.pin} /></span>
-              <span><small>{copy.officeAddress}</small>{brand.address}</span>
+              <span><small>Main Office</small>{brand.address}</span>
             </a>
+            {brand.branchAddress && <a className="qt-row-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brand.branchAddress)}`} target="_blank" rel="noopener noreferrer">
+              <span className="qt-ico"><Icon d={I.pin} /></span>
+              <span><small>Branch Office</small>{brand.branchAddress}</span>
+            </a>}
             <a className="btn qt-wa" href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
               <Icon d={I.wa} /> Chat on WhatsApp
             </a>

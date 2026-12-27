@@ -306,6 +306,7 @@ router.put('/brand', wrap(async (req, res) => {
     phoneHref: phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '',
     whatsapp: httpUrl(b.whatsapp),
     address: str(b.address, 200),
+    branchAddress: str(b.branchAddress, 200),
     mapUrl: httpUrl(b.mapUrl),
     social,
   };

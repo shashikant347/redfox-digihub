@@ -44,8 +44,9 @@
         "url": "https://www.behance.net/redfoxonline"
       }
     ],
-    "address": "M50, Sector 66, Noida, Uttar Pradesh, India",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=M50%2C+Sector+66%2C+Noida%2C+Uttar+Pradesh%2C+India",
+    "address": "Rajendra Nagar, Patna, Bihar, India",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rajendra+Nagar%2C+Patna%2C+Bihar%2C+India",
+    "branchAddress": "M50, Sector 66, Noida, Uttar Pradesh, India",
     "phone": "+91 97096 00011",
     "phoneHref": "tel:+919709600011",
     "whatsapp": "https://wa.me/919709600011?text=Hi%20REDFOX%2C%20I%20would%20like%20a%20quote."
@@ -1217,7 +1218,7 @@
     },
     {
       "q": "Where is REDFOX based?",
-      "a": "Our office is at M50, Sector 66, Noida, Uttar Pradesh. You can visit us, call us, or send your brief online through the quote form."
+      "a": "Our main office is at Rajendra Nagar, Patna, Bihar, and our branch office is at M50, Sector 66, Noida, Uttar Pradesh. You can visit us, call us, or send your brief online through the quote form."
     },
     {
       "q": "Can you redesign my existing logo or website?",

@@ -32,7 +32,8 @@ export default function Footer({ brand, services, copy = {} }) {
             <p><a href={brand.phoneHref}>{brand.phone}</a></p>
             <p>{brand.website}</p>
             <p>{brand.email}</p>
-            <p><small>{copy.officeAddress}</small><br /><a href={brand.mapUrl} target="_blank" rel="noopener noreferrer">{brand.address}</a></p>
+            <p><small>Main Office</small><br /><a href={brand.mapUrl} target="_blank" rel="noopener noreferrer">{brand.address}</a></p>
+            {brand.branchAddress && <p><small>Branch Office</small><br />{brand.branchAddress}</p>}
             <h4 style={{ marginTop: 18 }}>{copy.followTitle}</h4>
             <SocialLinks social={brand.social} />
           </div>
