@@ -30,7 +30,7 @@ export default function Header({ brand, services, scrolled, onOpenMenu, menuOpen
           onFocus={() => { if (!dismissedUntilLeave) setServicesOpen(true); }}
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false); }}
         >
-          <NavLink to="/services" className={act}>{copy.navServices} ▾</NavLink>
+          <NavLink to="/services" className={act}>{copy.navServices}</NavLink>
           <div className="menu">
             {services.map((s) => (
               <Link key={s.id} to={`/services/${s.id}`} onClick={() => { setServicesOpen(false); setDismissedUntilLeave(true); }}>{s.title}</Link>

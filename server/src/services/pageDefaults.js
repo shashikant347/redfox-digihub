@@ -36,8 +36,8 @@ export const PAGE_SCHEMA = [
   {
     group: 'Home page sections',
     fields: [
-      f('home.aboutTag', 'About block tag', 'About REDFOX', { max: 40 }),
-      f('home.aboutTitle', 'About block heading', 'Learn More About Us', { max: 120 }),
+      f('home.aboutTag', 'About block tag', 'Learn More', { max: 40 }),
+      f('home.aboutTitle', 'About block heading', 'Out of The Box and Beyond the Limits', { max: 140 }),
       f('home.aboutButton', 'About block button', 'More about us', { max: 40 }),
       f('home.servicesTitle', 'Services carousel heading', 'Services', { max: 100 }),
       f('home.servicesLead', 'Services carousel helper text', 'Swipe, drag or use the arrows.', { area: true, max: 200 }),
@@ -67,7 +67,11 @@ export const PAGE_SCHEMA = [
   {
     group: 'About, process and FAQ sections',
     fields: [
-      f('about.eyebrow', 'About page eyebrow', 'Since 2011 · Noida, India', { max: 100 }),
+      f('about.eyebrow', 'About page eyebrow', 'Since 2011 - Patna, India', { max: 100 }),
+      f('about.learnMoreTag', 'Learn more tag', 'Learn More', { max: 40 }),
+      f('about.learnMoreTitle', 'Learn more heading', 'Out of The Box and Beyond the Limits', { max: 140 }),
+      f('about.findTag', 'About page find us tag', 'Find us', { max: 40 }),
+      f('about.findTitle', 'About page find us heading', 'Visit Our Office in Patna & Noida', { max: 120 }),
       f('about.standForTag', 'Promises tag', 'What we stand for', { max: 60 }),
       f('about.standForTitle', 'Promises heading', 'Four promises we keep on every project', { max: 140 }),
       f('about.standForLead', 'Promises text', 'No surprises. You know the plan, the timeline and the price before we start.', { area: true, max: 300 }),
@@ -213,8 +217,8 @@ export const PAGE_SCHEMA = [
   {
     group: 'About page headings',
     fields: [
-      f('about.storyTag', 'Story small tag', 'Our story', { max: 40 }),
-      f('about.storyTitle', 'Story heading', 'Why we work as one team', { max: 120 }),
+      f('about.storyTag', 'Story small tag', 'Our Story', { max: 40 }),
+      f('about.storyTitle', 'Story heading', "Brand's Trusted Creative Partner", { max: 120 }),
       f('about.teamTag', 'Team small tag', 'The team', { max: 40 }),
       f('about.teamTitle', 'Team heading', 'Five skills, one online', { max: 120 }),
       f('about.teamLead', 'Team text', 'Everyone you need for a brand sits in the same team, so work moves faster and looks consistent.', { area: true, max: 300 }),

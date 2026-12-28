@@ -718,16 +718,16 @@ export async function seedIfEmpty() {
   }
   if (!(await Setting.has("_office_address_noida_v1"))) {
     const brand = (await Setting.get("brand")) || {};
-    await Setting.set("brand", { ...brand, address: "M50, Sector 66, Noida, Uttar Pradesh, India", mapUrl: "https://www.google.com/maps/search/?api=1&query=M50%2C+Sector+66%2C+Noida%2C+Uttar+Pradesh%2C+India" });
+    await Setting.set("brand", { ...brand, address: "Sec. 66, Noida, Uttar Pradesh, India", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sec.+66%2C+Noida%2C+Uttar+Pradesh%2C+India" });
     const faq = (await Setting.get("faq")) || [];
-    await Setting.set("faq", faq.map((item) => typeof item.a === "string" ? { ...item, a: item.a.replace("Rajendra Nagar, Patna, Bihar", "M50, Sector 66, Noida, Uttar Pradesh") } : item));
+    await Setting.set("faq", faq.map((item) => typeof item.a === "string" ? { ...item, a: item.a.replace("Rajendra Nagar, Patna, Bihar", "Sec. 66, Noida, Uttar Pradesh") } : item));
     await Setting.set("_office_address_noida_v1", true);
     invalidateContent();
   }
   if (!(await Setting.has('_office_addresses_dual_v1'))) {
     const brand = (await Setting.get('brand')) || {};
     const mainAddress = 'Rajendra Nagar, Patna, Bihar, India';
-    const branchAddress = 'M50, Sector 66, Noida, Uttar Pradesh, India';
+    const branchAddress = 'Sec. 66, Noida, Uttar Pradesh, India';
     await Setting.set('brand', {
       ...brand,
       address: mainAddress,
@@ -735,13 +735,115 @@ export async function seedIfEmpty() {
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rajendra+Nagar%2C+Patna%2C+Bihar%2C+India',
     });
     const faq = (await Setting.get('faq')) || [];
-    await Setting.set('faq', faq.map((item) => typeof item.a === 'string' && item.a.includes('M50, Sector 66, Noida, Uttar Pradesh')
-      ? { ...item, a: 'Our main office is at Rajendra Nagar, Patna, Bihar, and our branch office is at M50, Sector 66, Noida, Uttar Pradesh. You can visit us, call us, or send your brief online through the quote form.' }
+    await Setting.set('faq', faq.map((item) => typeof item.a === 'string' && item.a.includes('Sec. 66, Noida, Uttar Pradesh')
+      ? { ...item, a: 'Registered Office: Rajendra Nagar, Patna, Bihar, India. Branch Office: Sec. 66, Noida, Uttar Pradesh, India. You can visit us, call us, or send your brief online through the quote form.' }
       : item));
     await Setting.set('_office_addresses_dual_v1', true);
     invalidateContent();
   }
-  if (!(await Setting.has('_service_cover_svgs_v1'))) {
+  if (!(await Setting.has('_office_labels_regd_v1'))) {
+    const brand = (await Setting.get('brand')) || {};
+    await Setting.set('brand', {
+      ...brand,
+      address: 'Rajendra Nagar, Patna, Bihar, India',
+      branchAddress: 'Sec. 66, Noida, Uttar Pradesh, India',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rajendra+Nagar%2C+Patna%2C+Bihar%2C+India',
+    });
+    const faq = (await Setting.get('faq')) || [];
+    await Setting.set('faq', faq.map((item) => typeof item.a === 'string' && item.a.includes('Rajendra Nagar, Patna, Bihar')
+      ? { ...item, a: item.a.replace(/Our main office is at Rajendra Nagar, Patna, Bihar, and our branch office is at M50, Sector 66, Noida, Uttar Pradesh\.|Regd\. Office: Rajendra Nagar, Patna, Bihar, India\. Branch Office: Sec\. 66, Noida, Uttar Pradesh, India\./, 'Registered Office: Rajendra Nagar, Patna, Bihar, India. Branch Office: Sec. 66, Noida, Uttar Pradesh, India.') }
+      : item));
+    await Setting.set('_office_labels_regd_v1', true);
+    invalidateContent();
+  }
+  if (!(await Setting.has('_about_reference_copy_v1'))) {
+    const about = (await Setting.get('about')) || {};
+    await Setting.set('about', {
+      ...about,
+      title: 'Creative Ideas. Fresh Designs.',
+      lead: "In today's digital era, we bring together advanced resources for both online and offline branding solutions, ranging from creative concept design, cutting-edge technology, and AI-driven assets to business websites, e-commerce platforms, app design, and brand/product listings.",
+      learnMore: [
+        'Our creative approach is defined by our willingness to go beyond conventional boundaries to meet the unique needs of every brand.',
+        'We believe in crafting original, distinct, and unique concepts, while ensuring that every project adheres to the highest standards of quality. The REDFOX team has always focused on delivering exceptional results and impactful creative output through a practical and proactive approach.',
+      ],
+      story: [
+        'We began our creative journey in 2011 in Patna, Bihar. As we continuously refined our services and offerings, we expanded in 2021 by establishing a second branch in Noida, Uttar Pradesh.',
+        'Our team, a blend of seasoned experts and young, creative, and technical talent, sets us apart from any other agency.',
+        "Team REDFOX is committed to shaping your brand's digital presence to align with your business goals. We provide innovative, unique, and high-quality online solutions, powered by advanced technology, to drive your growth.",
+        'We transform the ordinary into the extraordinary and elevate the good to something even better.',
+      ],
+      quote: '',
+    });
+    const pages = (await Setting.get('pages')) || {};
+    await Setting.set('pages', {
+      ...pages,
+      'about.eyebrow': 'Since 2011 | Patna, India',
+      'about.learnMoreTag': 'Learn More',
+      'about.learnMoreTitle': 'Out of The Box and Beyond the Limits',
+      'about.storyTag': 'Our Story',
+      'about.storyTitle': "Brand's Trusted Creative Partner",
+      'about.findTag': 'Find us',
+      'about.findTitle': 'Visit Our Office in Patna & Noida',
+    });
+    const brand = (await Setting.get('brand')) || {};
+    await Setting.set('brand', {
+      ...brand,
+      address: 'Rajendra Nagar, Patna, Bihar, India',
+      branchAddress: 'Sector 66, Noida, Uttar Pradesh, India',
+      mapUrl: 'https://www.google.com/maps/place/REDFOX+ONLINE/@25.6073698,85.1597513,18z',
+    });
+    await Setting.set('_about_reference_copy_v1', true);
+    invalidateContent();
+  }
+  if (!(await Setting.has('_about_eyebrow_patna_bullet_v1'))) {
+    const pages = (await Setting.get('pages')) || {};
+    await Setting.set('pages', { ...pages, 'about.eyebrow': 'Since 2011 - Patna, India' });
+    await Setting.set('_about_eyebrow_patna_bullet_v1', true);
+    invalidateContent();
+  }  if (!(await Setting.has('_home_about_reference_copy_v1'))) {
+    const pages = (await Setting.get('pages')) || {};
+    await Setting.set('pages', {
+      ...pages,
+      'home.aboutTag': 'Learn More',
+      'home.aboutTitle': 'Out of The Box and Beyond the Limits',
+    });
+    await Setting.set('_home_about_reference_copy_v1', true);
+    invalidateContent();
+  }  if (!(await Setting.has('_registered_office_label_v1'))) {
+    const faq = (await Setting.get('faq')) || [];
+    await Setting.set('faq', faq.map((item) => typeof item.a === 'string'
+      ? { ...item, a: item.a.replace(/^Regd\. Office:/, 'Registered Office:') }
+      : item));
+    await Setting.set('_registered_office_label_v1', true);
+    invalidateContent();
+  }  if (!(await Setting.has('_about_story_punctuation_v1'))) {
+    const about = (await Setting.get('about')) || {};
+    const story = Array.isArray(about.story) ? [...about.story] : [];
+    story[1] = 'Our team, a blend of seasoned experts and young, creative, and technical talent, sets us apart from any other agency.';
+    await Setting.set('about', { ...about, story });
+    await Setting.set('_about_story_punctuation_v1', true);
+    invalidateContent();
+  }  if (!(await Setting.has('_about_safe_punctuation_v1'))) {
+    const about = (await Setting.get('about')) || {};
+    await Setting.set('about', {
+      ...about,
+      lead: "In today's digital era, we bring together advanced resources for both online and offline branding solutions, ranging from creative concept design, cutting-edge technology, and AI-driven assets to business websites, e-commerce platforms, app design, and brand/product listings.",
+      story: [
+        'We began our creative journey in 2011 in Patna, Bihar. As we continuously refined our services and offerings, we expanded in 2021 by establishing a second branch in Noida, Uttar Pradesh.',
+        'Our team, a blend of seasoned experts and young, creative, and technical talent, sets us apart from any other agency.',
+        "Team REDFOX is committed to shaping your brand's digital presence to align with your business goals. We provide innovative, unique, and high-quality online solutions, powered by advanced technology, to drive your growth.",
+        'We transform the ordinary into the extraordinary and elevate the good to something even better.',
+      ],
+    });
+    const pages = (await Setting.get('pages')) || {};
+    await Setting.set('pages', {
+      ...pages,
+      'about.eyebrow': 'Since 2011 - Patna, India',
+      'about.storyTitle': "Brand's Trusted Creative Partner",
+    });
+    await Setting.set('_about_safe_punctuation_v1', true);
+    invalidateContent();
+  }  if (!(await Setting.has('_service_cover_svgs_v1'))) {
     const imageBySlug = new Map([
       ['brand-naming-logo', '/images/service-cover-01-brand-naming-logo.svg'],
       ['concept-creative', '/images/service-cover-02-concept-creativity.svg'],

@@ -18,7 +18,10 @@ export default function ProcessPage({ content }) {
           <img src={assetUrl(images.process.src)} alt={images.process.alt} loading="lazy" />
         </figure>
       </div>
-      <InfoCards {...content.extra.needFromYou} variant="checks" />
+      <div className="pg-need">
+        <figure className="pg-need-art"><img src="/images/need-from-you.svg" alt="Creative brief checklist illustration" loading="lazy" /></figure>
+        <InfoCards {...content.extra.needFromYou} variant="checks" />
+      </div>
       <InfoCards {...content.extra.included} dark />
       <CtaBand motto={brand.motto} title={pages.cta.title} buttonLabel={pages.shared.ctaButton} />
     </main>

@@ -1086,3 +1086,10 @@ footer .logo .logo-img{height:46px}
 
 
 
+
+/* Keep the services dropdown compact so it clears the cards below. */
+@media(min-width:901px){.dd.dd-open .menu{grid-template-columns:repeat(2,minmax(0,1fr));width:min(560px,calc(100vw - 32px));gap:2px;padding:8px}.menu a{padding:7px 10px;font-size:14px;line-height:1.25}.menu .menu-all{margin-top:2px;padding-top:8px;padding-bottom:8px}}
+
+
+/* Footer social buttons use the REDFOX red hover state. */
+footer .social:not(.social-list) a:hover{background:var(--red);color:#fff;border-color:var(--red)}

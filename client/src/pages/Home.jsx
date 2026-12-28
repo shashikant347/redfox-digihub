@@ -19,7 +19,7 @@ export default function Home({ content }) {
     <main>
       <Hero p={pages.home} />
       <Marquee words={services.map((s) => s.title)} repeat={4} />
-      <AboutIntro checklist={content.checklist} stats={content.stats} about={content.about} copy={pages.home} />
+      <AboutIntro stats={content.stats} about={content.about} copy={pages.home} />
       <Services services={services} copy={pages.home} />
       <Why items={content.why} {...pages.why} />
       <InfoCards {...extra.approach} />

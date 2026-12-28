@@ -2,22 +2,18 @@ import { Link } from 'react-router-dom';
 import Stat from './Stat.jsx';
 
 /** Short About block for the home page (the full story is on /about). */
-export default function AboutIntro({ checklist, stats, about, copy = {} }) {
+export default function AboutIntro({ stats, about, copy = {} }) {
   return (
     <section id="about">
       <div className="two">
         <div>
           <span className="tag">{copy.aboutTag}</span>
           <h2>{copy.aboutTitle}</h2>
-          <p className="lead" style={{ fontSize: 19, maxWidth: '66ch' }}>
-            {about.lead}
-          </p>
-          <ul className="chk">
-            {checklist.map((item) => (<li key={item}>{item}</li>))}
-          </ul>
+          {about.learnMore?.map((paragraph, index) => (
+            <p className="lead" style={{ fontSize: 19, maxWidth: '66ch' }} key={index}>{paragraph}</p>
+          ))}
           <div className="cta" style={{ marginTop: 36 }}>
             <Link className="btn" to="/about">{copy.aboutButton}</Link>
-            <Link className="btn ghost" to="/services">{copy.ourServices}</Link>
           </div>
         </div>
         <div className="about-visual" aria-hidden="true">

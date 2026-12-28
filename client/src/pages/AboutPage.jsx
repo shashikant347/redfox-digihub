@@ -21,7 +21,7 @@ export default function AboutPage({ content }) {
           <Breadcrumb current="About" />
           <span className="about-eyebrow"><i aria-hidden="true" /> {pages.about.eyebrow}</span>
           <h1 className="rvx about-title">
-            {about.title.split('REDFOX')[0]}<span>{about.title.includes('REDFOX') ? 'REDFOX' : ''}</span>
+            {about.title.split(/(Ideas\.|Designs\.|REDFOX)/g).map((part, index) => (part === 'Ideas.' || part === 'Designs.' || part === 'REDFOX' ? <span key={index}>{part}</span> : part))}
           </h1>
           <p className="lead rvx">{about.lead}</p>
           <div className="cta rvx">
@@ -40,8 +40,7 @@ export default function AboutPage({ content }) {
           {stats.map((s) => (<Stat key={s.label} value={s.value} label={s.label} />))}
         </div>
       </section>
-
-      {/* 3. Story */}
+      {/* 3. Our Story */}
       <section className="ab-story" id="story">
         <figure className="pg-fig ab-story-fig rvx">
           <img src={assetUrl(images.aboutStory.src)} alt={images.aboutStory.alt} loading="lazy" />
@@ -50,7 +49,7 @@ export default function AboutPage({ content }) {
           <span className="tag rvx">{pages.about.storyTag}</span>
           <h2 className="rvx">{pages.about.storyTitle}</h2>
           {about.story.map((p, i) => (<p className="ab-p rvx" key={i}>{p}</p>))}
-          <blockquote className="ab-quote rvx">{about.quote}</blockquote>
+          {about.quote && <blockquote className="ab-quote rvx">{about.quote}</blockquote>}
           <div className="cta rvx">
             <Link className="btn" to="/process">{pages.about.storyButton}</Link>
           </div>
@@ -102,7 +101,7 @@ export default function AboutPage({ content }) {
       </section>
 
       <InfoCards {...extra.industries} variant="chips" />
-      <FindUs brand={brand} copy={pages.shared} />
+      <FindUs brand={brand} copy={{ ...pages.shared, findTag: pages.about.findTag, findTitle: pages.about.findTitle }} />
       <Marquee words={services.map((s) => s.title)} repeat={4} className="mq about-scroll" />
       <CtaBand motto={brand.motto} title={pages.about.ctaTitle} buttonLabel={pages.shared.ctaButton} />
     </main>

@@ -15,7 +15,7 @@ export default function FindUs({ brand, cta = true, copy = {} }) {
         </div>
         <address>
           <b>{brand.name} {brand.tagline}</b>
-          <b>Main Office</b>
+          <b>Registered Office:</b>
           <span>{brand.address}</span>
           {brand.branchAddress && <><b>Branch Office</b><span>{brand.branchAddress}</span></>}
           <a href={brand.phoneHref}>{brand.phone}</a>
