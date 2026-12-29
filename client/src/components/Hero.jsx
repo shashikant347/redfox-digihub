@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 
 export default function Hero({ p }) {
   return (
@@ -10,9 +10,9 @@ export default function Hero({ p }) {
             <path id="cp" d="M75 75 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" />
           </defs>
           <text fontFamily="Plus Jakarta Sans,sans-serif" fontWeight="800" fontSize="15" letterSpacing="3" fill="#1b1b1b">
-            <textPath href="#cp">DESIGN · BUILD · GROW · CREATING NEXT ·</textPath>
+            <textPath href="#cp">DESIGN Â· BUILD Â· GROW Â· CREATING NEXT Â·</textPath>
           </text>
-          <path d="M75 55l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="#e8321a" stroke="#1b1b1b" strokeWidth="2" />
+          <path d="M75 55l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="#ff0000" stroke="#1b1b1b" strokeWidth="2" />
         </svg>
       </div>
       <span className="fl a" />
@@ -38,10 +38,10 @@ export default function Hero({ p }) {
             <div className="hero-artboard-head">
               <span className="hero-brand-dot" />
               <span>REDFOX / CREATIVE online</span>
-              <span>01 — 06</span>
+              <span>01 â€” 06</span>
             </div>
             <div className="hero-artwork">
-              <span className="hero-artwork-label">BRAND SYSTEMS · 2026</span>
+              <span className="hero-artwork-label">BRAND SYSTEMS Â· 2026</span>
               <strong>MAKE<br />IT MATTER.</strong>
               <span className="hero-artwork-mark">R</span>
             </div>

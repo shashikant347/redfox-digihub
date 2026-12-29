@@ -1,4 +1,4 @@
-/* Inner pages (About, Services, Work, Process, FAQ, Contact). Uses the colour variables from global.css. */
+﻿/* Inner pages (About, Services, Work, Process, FAQ, Contact). Uses the colour variables from global.css. */
 .crumb{font-size:14px;color:var(--mut);margin-bottom:22px}
 .crumb a{text-decoration:none}.crumb a:hover{color:var(--red)}
 .pg-head{padding-top:40px;padding-bottom:22px}
@@ -13,7 +13,7 @@
 .ab-hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:5vw;align-items:center;padding-top:72px;padding-bottom:50px}
 .about-page{gap:6vw;padding-top:64px}
 .about-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.about-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(232,50,26,.1)}
+.about-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,0,0,.1)}
 .about-eyebrow b{color:var(--red);font-size:15px}
 .about-title{font-size:clamp(42px,4.6vw,66px)!important;line-height:1.02!important;letter-spacing:-.055em!important;margin-bottom:18px!important;max-width:16ch!important;text-wrap:balance}
 .about-title span{color:var(--red)}
@@ -93,7 +93,7 @@
 .sd-hero-art img{transition:transform .6s ease}
 .sd-hero-art:hover img{transform:scale(1.035)}
 .sd-art-caption{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;display:grid;gap:5px;color:#fff}
-.sd-art-caption span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff6b5a}
+.sd-art-caption span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff0000}
 .sd-art-caption strong{font:700 20px/1.2 "Plus Jakarta Sans",sans-serif}
 @media(max-width:640px){.sd-art-caption{left:16px;right:16px;bottom:16px}.sd-art-caption strong{font-size:17px}}
 
