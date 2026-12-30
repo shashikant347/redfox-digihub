@@ -912,6 +912,24 @@ export async function seedIfEmpty() {
     await Setting.set('_home_review_note_footer_locations_v1', true);
     invalidateContent();
   }
+  if (!(await Setting.has('_home_video_brand_case_v1'))) {
+    const pages = (await Setting.get('pages')) || {};
+    const videoTag = pages['home.videoTag'];
+    if (typeof videoTag === 'string') {
+      await Setting.set('pages', { ...pages, 'home.videoTag': videoTag.replace(/Red\s*Fox/gi, 'REDFOX') });
+    }
+    await Setting.set('_home_video_brand_case_v1', true);
+    invalidateContent();
+  }
+  if (!(await Setting.has('_home_feedback_brand_case_v1'))) {
+    const pages = (await Setting.get('pages')) || {};
+    const reviewLead = pages['home.reviewLead'];
+    if (typeof reviewLead === 'string') {
+      await Setting.set('pages', { ...pages, 'home.reviewLead': reviewLead.replace(/Red\s*Fox/gi, 'REDFOX') });
+    }
+    await Setting.set('_home_feedback_brand_case_v1', true);
+    invalidateContent();
+  }
   if (!(await Setting.has('_work_primary_filters_v1'))) {
     await Setting.set('workFilters', [
       { key: 'all', label: 'All' },
