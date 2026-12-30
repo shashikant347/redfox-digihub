@@ -7,7 +7,7 @@ export default function WhatsAppFloat({ href }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Red Fox on WhatsApp"
+      aria-label="Chat with RedFox on WhatsApp"
       title="Chat with us on WhatsApp"
     >
       <svg viewBox="0 0 32 32" aria-hidden="true">

@@ -903,6 +903,27 @@ export async function seedIfEmpty() {
     invalidateContent();
   }
 
+  if (!(await Setting.has('_home_review_note_footer_locations_v1'))) {
+    const pages = (await Setting.get('pages')) || {};
+    const footer = pages['home.reviewNoteFooter'];
+    if (footer === ['REDFOX ', String.fromCharCode(183), ' NOIDA'].join('')) {
+      await Setting.set('pages', { ...pages, 'home.reviewNoteFooter': 'REDFOX - PATNA & NOIDA' });
+    }
+    await Setting.set('_home_review_note_footer_locations_v1', true);
+    invalidateContent();
+  }
+  if (!(await Setting.has('_work_primary_filters_v1'))) {
+    await Setting.set('workFilters', [
+      { key: 'all', label: 'All' },
+      { key: 'brand-naming-logo', label: 'Logo Design' },
+      { key: 'concept-creative', label: 'Brand Design' },
+      { key: 'digital-branding-online-marketing', label: 'Digital Branding' },
+      { key: 'web-development', label: 'Web Design' },
+      { key: 'ecommerce-app', label: 'E-commerce & App Design' },
+    ]);
+    await Setting.set('_work_primary_filters_v1', true);
+    invalidateContent();
+  }
   if (!(await Setting.has('_about_photography_svg_fallback_v1'))) {
     const about = (await Setting.get('about')) || {};
     const team = (about.team || []).map((person) => {

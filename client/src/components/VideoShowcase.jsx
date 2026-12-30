@@ -23,7 +23,7 @@ export default function VideoShowcase({ channel = 'https://www.youtube.com/@redf
           <div className="video-player-wrap">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${featuredVideoId}`}
-              title="Red Fox videos on YouTube"
+              title="RedFox videos on YouTube"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -70,7 +70,7 @@ export default function VideoShowcase({ channel = 'https://www.youtube.com/@redf
               <a className="shorts-social-link" href={short.socialId === 'youtube' ? `${channelUrl.replace(/\/$/, '')}/shorts` : socialUrls[short.socialId] || '#'} target="_blank" rel="noopener noreferrer" aria-label={`Open ${short.title} on ${short.platform}`}><span>Watch on {short.platform}</span></a>
             </div>
           ))}
-          <a className="shorts-player shorts-linkedin-card" href={socialUrls.linkedin || '#'} target="_blank" rel="noopener noreferrer" aria-label="Visit Red Fox on LinkedIn">
+          <a className="shorts-player shorts-linkedin-card" href={socialUrls.linkedin || '#'} target="_blank" rel="noopener noreferrer" aria-label="Visit REDFOX on LinkedIn">
             <span className="shorts-linkedin-mark" aria-hidden="true">in</span>
             <span className="shorts-linkedin-copy"><small>Connect with us</small><b>{copy.linkedinTitle}</b><span>{copy.linkedinText}</span></span>
             <span className="shorts-linkedin-action">Visit profile <b aria-hidden="true">&#8599;</b></span>

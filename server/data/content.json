@@ -1051,60 +1051,14 @@
                         "text":  "We track results and keep improving."
                     }
                 ],
-    "workFilters":  [
-                        {
-                            "key":  "all",
-                            "label":  "All"
-                        },
-                        {
-                            "key":  "brand-naming-logo",
-                            "label":  "Brand Naming \u0026 Logo"
-                        },
-                        {
-                            "key":  "concept-creative",
-                            "label":  "Concept \u0026 Creativity"
-                        },
-                        {
-                            "key":  "digital-branding-online-marketing",
-                            "label":  "Digital Branding \u0026 Marketing"
-                        },
-                        {
-                            "key":  "web-development",
-                            "label":  "Web Design and Development"
-                        },
-                        {
-                            "key":  "ecommerce-app",
-                            "label":  "E-commerce and Apps"
-                        },
-                        {
-                            "key":  "ecommerce-marketplace-management",
-                            "label":  "SEO and Marketplaces"
-                        },
-                        {
-                            "key":  "Photo, Video \u0026 Reel",
-                            "label":  "Photography and Videography"
-                        },
-                        {
-                            "key":  "company-profile-content-writing",
-                            "label":  "Brand Profiles and Content"
-                        },
-                        {
-                            "key":  "graphics-design-print",
-                            "label":  "Graphics Design and Print"
-                        },
-                        {
-                            "key":  "tvc-videos-reels",
-                            "label":  "Video \u0026 Audio Advertising"
-                        },
-                        {
-                            "key":  "digital-online-google-business-setup",
-                            "label":  "Google \u0026 Meta Business Set-up"
-                        },
-                        {
-                            "key":  "apis-ai-solutions",
-                            "label":  "APIs, AI \u0026 Software"
-                        }
-                    ],
+    "workFilters": [
+      { "key": "all", "label": "All" },
+      { "key": "brand-naming-logo", "label": "Logo Design" },
+      { "key": "concept-creative", "label": "Brand Design" },
+      { "key": "digital-branding-online-marketing", "label": "Digital Branding" },
+      { "key": "web-development", "label": "Web Design" },
+      { "key": "ecommerce-app", "label": "E-commerce & App Design" }
+    ],
     "work":  [
                  {
                      "id":  "concept-brand-naming-logo",
